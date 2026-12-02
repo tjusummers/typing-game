@@ -9,7 +9,7 @@ A playful typing game for kids that runs in any web browser. Open `index.html` t
 3. 🐙 **Sea World** – name sea creatures and plants as they drift by
 4. 🐻‍❄️ **Arctic** – Santa, polar bears, northern lights and more
 5. 🌍 **World Map** – type country names as they pop up on the map
-6. 🗽 **USA Map** – type state names and big city names as they pop up in the right spot on the US map (states, cities, or both)
+6. 🗽 **USA Map** – type state names or big city names as they pop up in the right spot on the US map. Pass all 5 States levels to unlock the 🧠 **State Memory** boss: each state's name shows for just 1 second, then type it from memory — all 50 states, faster and faster
 
 The World and USA maps load their outlines from the [jsvectormap](https://github.com/themustafaomar/jsvectormap) map files on a public CDN, so those two games need an internet connection.
 
