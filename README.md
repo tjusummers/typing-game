@@ -5,7 +5,7 @@ A playful typing game for kids that runs in any web browser. Open `index.html` t
 ## Games
 0. 🖐️ **Finger Start** – for beginners: one letter at a time, with a color-coded keyboard and hands that show which finger to use. 8 levels that unlock one by one (the bumps, home row, top row, bottom row and more). Finish all 8 to unlock the 🎵 **Crazy ABC Song** boss: type each letter as its note reaches the line and play the song 3 times, each one faster, with a spoken "Ready… Go!" before every round
 1. 🎈 **Balloon Pop** – type letters or words on balloons before they float away (home row, all letters, short words, or longer words). Pass all 20 levels to unlock the 👾 **Balloon Boss**: 60 balloons, angry waves and a super mad finish. The boss paces faster the angrier it gets, and you can only let 3 balloons get away
-2. 🐘 **Jungle Animals** – type animal names before they leave the jungle
+2. 🐘 **Jungle Animals** – type animal names before they leave the jungle (100 animals, each 6 letters or fewer, no repeats in a game). Pass all 5 levels to unlock the 🐘 **Elephant, Charge!** boss: 50 animals walk out past a huge elephant that trumpets and stomps to send them charging faster
 3. 🐙 **Sea World** – name sea creatures and plants as they drift by
 4. 🐻‍❄️ **Arctic** – Santa, polar bears, northern lights and more
 5. 🌍 **World Map** – type country names as they pop up on the map
