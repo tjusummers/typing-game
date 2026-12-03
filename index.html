@@ -229,6 +229,44 @@ header.top{margin-bottom:12px}
 .song-card button{background:#ff8a00;box-shadow:0 3px 0 #c46a00}
 @media(prefers-reduced-motion:reduce){.maestro,.maestro.crazy{animation:none}}
 
+/* sea boss: giant octopus */
+.oboss{position:absolute;inset:0;pointer-events:none}
+.oboss .boss-bar{z-index:5;background:rgba(10,40,70,.55);border-radius:14px;padding:4px 10px}
+.oboss .boss-bar .lives{color:#ff3b5c;font-size:22px;letter-spacing:2px;background:#fff;border-radius:12px;padding:0 8px;text-shadow:none;line-height:1.3}
+.oboss .boss-bar .lives.hit{animation:pulse .3s}
+.octo{position:absolute;right:-30px;bottom:-24px;width:clamp(320px,38vw,410px);height:auto;overflow:visible;z-index:1;--oc:#ff7a8a;--cup:#ffd6de;animation:obob 2.2s ease-in-out infinite alternate}
+@keyframes obob{to{transform:translateY(-10px)}}
+.octo .ob{fill:var(--oc)}.octo .spot{fill:#fff;opacity:.25}
+.octo .tb{fill:none;stroke:var(--oc);stroke-width:26;stroke-linecap:round}
+.octo .cups{fill:none;stroke:var(--cup);stroke-width:7;stroke-linecap:round;stroke-dasharray:0 15}
+.octo .tent{transform-box:view-box;animation:wiggle 1.6s ease-in-out infinite alternate}
+.octo .t2,.octo .t5,.octo .t8{animation-delay:-.5s}.octo .t3,.octo .t6{animation-delay:-1s}
+@keyframes wiggle{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+.octo .tent.throw{animation:fling .45s ease-out}
+@keyframes fling{30%{transform:rotate(28deg)}70%{transform:rotate(-24deg)}}
+.octo .obrow{stroke:#2a1d4a;stroke-width:6;stroke-linecap:round;opacity:0}
+.octo .om{fill:none;stroke:#2a1d4a;stroke-width:5;stroke-linecap:round}
+.octo .frown,.octo .om-o,.octo .xeyes{opacity:0}
+.octo .lids{animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{height:0}96%{height:66px}}
+.octo.ouch .smile,.octo.angry .smile,.octo.mad .smile,.octo.dizzy .smile{opacity:0}
+.octo.ouch .om-o,.octo.shout .om-o{opacity:1}.octo.shout .frown,.octo.shout .smile{opacity:0}
+.octo.angry .obrow,.octo.mad .obrow,.octo.angry .frown,.octo.mad .frown{opacity:1}
+.octo.angry{--oc:#f2546c;--cup:#ffc2cc}
+.octo.mad{--oc:#d61f45;--cup:#ffb0bd;animation:oshake .16s linear infinite}
+@keyframes oshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.octo.dizzy{--oc:#e9a6b8;animation:odizzy 1.2s ease-in-out infinite alternate}
+.octo.dizzy .pupils,.octo.dizzy .lids{opacity:0}.octo.dizzy .xeyes,.octo.dizzy .frown{opacity:1}
+@keyframes odizzy{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.o-say{position:absolute;right:clamp(250px,30vw,320px);bottom:calc(clamp(320px,38vw,410px) * .82);z-index:5;background:#fff;color:#2a1d4a;font-weight:700;border-radius:16px;padding:6px 14px;white-space:nowrap;box-shadow:0 4px 0 rgba(0,0,0,.15);font-size:17px}
+.o-say:empty{display:none}
+.o-say.shout{color:#d92b2b;font-size:32px}
+.bigwave{position:absolute;top:0;bottom:0;left:0;width:360px;z-index:2;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent);mask-image:linear-gradient(90deg,#000 45%,transparent)}
+.bigwave svg{width:100%;height:100%;display:block}
+.ob-card{background:linear-gradient(135deg,#ffe0e6,#d8f0ff)}
+.ob-card button{background:#f2546c;box-shadow:0 3px 0 #c43350}
+@media(prefers-reduced-motion:reduce){.octo,.octo .tent,.octo.mad,.octo.dizzy,.octo .lids{animation:none}}
+
 /* jungle boss: elephant, charge! */
 .eboss{position:absolute;inset:0;pointer-events:none}
 .eboss .boss-bar{z-index:4;background:rgba(23,50,77,.55);border-radius:14px;padding:4px 10px}
@@ -451,6 +489,11 @@ button[aria-pressed=true]{background:#ffd34d;color:#3a2a00}
         <div class="bc-text"><b>Boss battle</b><small id="bossInfo"></small></div>
         <button type="button" id="bossBtn">Fight!</button>
       </div>
+      <div class="boss-card ob-card" id="oBossBox" hidden>
+        <span class="bc-ico">🐙</span>
+        <div class="bc-text"><b>Boss: Giant Octopus</b><small id="oBossInfo"></small></div>
+        <button type="button" id="oBossBtn">Play!</button>
+      </div>
       <div class="boss-card eb-card" id="eBossBox" hidden>
         <span class="bc-ico">🐘</span>
         <div class="bc-text"><b>Boss: Elephant, Charge!</b><small id="eBossInfo"></small></div>
@@ -548,6 +591,32 @@ button[aria-pressed=true]{background:#ffd34d;color:#3a2a00}
     </div>
     <div class="world-scene" id="worldScene"><p class="map-note">Loading the map…</p></div>
     <div class="world-scene" id="usScene"><p class="map-note">Loading the map…</p></div>
+    <div class="oboss" id="oboss" hidden>
+      <div class="boss-bar"><span class="bb-name">🐙 Giant Octopus</span><div class="hp"><i id="obHp"></i></div><span id="obLeft">50 left</span><span class="lives" id="obLives">♥♥♥</span></div>
+      <div class="o-say" id="oSay"></div>
+      <svg class="octo" id="octo" viewBox="0 0 320 340" aria-hidden="true">
+          <g class="tent t1" style="transform-origin:95px 200px"><path d="M95 200 q-60 20 -78 74 q-8 28 -44 34" class="tb"/><path d="M95 200 q-60 20 -78 74 q-8 28 -44 34" class="cups"/></g>
+          <g class="tent t2" style="transform-origin:108px 208px"><path d="M108 208 q-46 46 -42 108" class="tb"/><path d="M108 208 q-46 46 -42 108" class="cups"/></g>
+          <g class="tent t3" style="transform-origin:128px 214px"><path d="M128 214 q-18 60 -48 112" class="tb"/><path d="M128 214 q-18 60 -48 112" class="cups"/></g>
+          <g class="tent t4" style="transform-origin:152px 218px"><path d="M152 218 q2 60 -18 110" class="tb"/><path d="M152 218 q2 60 -18 110" class="cups"/></g>
+          <g class="tent t5" style="transform-origin:184px 218px"><path d="M184 218 q10 58 38 108" class="tb"/><path d="M184 218 q10 58 38 108" class="cups"/></g>
+          <g class="tent t6" style="transform-origin:208px 212px"><path d="M208 212 q30 54 70 92" class="tb"/><path d="M208 212 q30 54 70 92" class="cups"/></g>
+          <g class="tent t7" style="transform-origin:228px 204px"><path d="M228 204 q60 28 78 80" class="tb"/><path d="M228 204 q60 28 78 80" class="cups"/></g>
+          <g class="tent t8" style="transform-origin:240px 192px"><path d="M240 192 q66 -2 76 -54" class="tb"/><path d="M240 192 q66 -2 76 -54" class="cups"/></g>
+          <ellipse cx="170" cy="120" rx="115" ry="102" class="ob"/>
+          <ellipse cx="128" cy="60" rx="26" ry="16" fill="#fff" opacity=".25"/>
+          <circle cx="232" cy="88" r="10" class="spot"/><circle cx="250" cy="130" r="7" class="spot"/><circle cx="214" cy="56" r="6" class="spot"/><circle cx="96" cy="96" r="7" class="spot"/>
+          <g class="eyes"><ellipse cx="128" cy="128" rx="26" ry="30" fill="#fff"/><ellipse cx="204" cy="128" rx="26" ry="30" fill="#fff"/>
+            <g class="pupils"><circle cx="120" cy="132" r="13" fill="#2a1d4a"/><circle cx="196" cy="132" r="13" fill="#2a1d4a"/><circle cx="115" cy="126" r="4.5" fill="#fff"/><circle cx="191" cy="126" r="4.5" fill="#fff"/></g>
+            <g class="xeyes" stroke="#2a1d4a" stroke-width="6" stroke-linecap="round"><path d="M114 116 l28 28 M142 116 l-28 28 M190 116 l28 28 M218 116 l-28 28"/></g>
+            <rect class="lids" x="100" y="96" width="132" height="0" fill="var(--oc)"/></g>
+          <path d="M100 92 l40 14 M232 92 l-40 14" class="obrow"/>
+          <ellipse cx="96" cy="166" rx="12" ry="7" fill="#ff4f7a" opacity=".45"/><ellipse cx="238" cy="166" rx="12" ry="7" fill="#ff4f7a" opacity=".45"/>
+          <path d="M146 172 q20 18 40 0" class="om smile"/>
+          <path d="M146 182 q20 -16 40 0" class="om frown"/>
+          <ellipse cx="166" cy="178" rx="11" ry="13" fill="#5a1430" class="om-o"/>
+        </svg>
+    </div>
     <div class="eboss" id="eboss" hidden>
       <div class="boss-bar"><span class="bb-name">🐘 Elephant, Charge!</span><div class="hp"><i id="ebHp"></i></div><span id="ebLeft">50 left</span><span class="lives" id="ebLives">♥♥♥</span></div>
       <div class="e-say" id="eSay"></div>
@@ -821,7 +890,7 @@ $('removeBtn').addEventListener('click', () => {
   const rb = $('removeBtn');
   if (!removeArmed){ removeArmed = true; rb.classList.add('sure'); rb.textContent = `Tap again to remove ${player} and their scores`; return; }
   ['home','all','words','long','jungle','sea','arctic','world','usa-states','usa-cities','usa-both'].forEach(m => { try { localStorage.removeItem('bpt-best-' + player + '-' + m); } catch(e){} });
-  try { localStorage.removeItem(fKey()); localStorage.removeItem('bpt-boss-' + player); localStorage.removeItem('bpt-fboss-' + player); localStorage.removeItem('bpt-usboss-' + player); localStorage.removeItem('bpt-eboss-' + player); } catch(e){}
+  try { localStorage.removeItem(fKey()); localStorage.removeItem('bpt-boss-' + player); localStorage.removeItem('bpt-fboss-' + player); localStorage.removeItem('bpt-usboss-' + player); localStorage.removeItem('bpt-eboss-' + player); localStorage.removeItem('bpt-oboss-' + player); } catch(e){}
   ['home','all','words','long','jungle','sea','arctic','world','usa-states','usa-cities','usa-both'].forEach(m => { try { localStorage.removeItem('bpt-lv-' + player + '-' + m); } catch(e){} });
   players = players.filter(n => n !== player); player = players[0] || null; renderPlayers();
 });
@@ -1045,7 +1114,7 @@ function progressText(g){
   if (g === 'finger'){ const done = Object.values(fStars()).filter(n => n >= 1).length; return `⭐ ${done}/${FLEVELS.length}` + (load('bpt-fboss-' + player, false) ? ' 👑' : ''); }
   const kinds = KINDS[g] || [g];
   const done = kinds.reduce((t, k) => t + (+load('bpt-lv-' + player + '-' + k, -1) + 1), 0);
-  return `⭐ ${done}/${kinds.length * SPEED_ORDER.length}` + ((g === 'balloon' && load('bpt-boss-' + player, false)) || (g === 'usa' && load('bpt-usboss-' + player, false)) || (g === 'jungle' && load('bpt-eboss-' + player, false)) ? ' 👑' : '');
+  return `⭐ ${done}/${kinds.length * SPEED_ORDER.length}` + ((g === 'balloon' && load('bpt-boss-' + player, false)) || (g === 'usa' && load('bpt-usboss-' + player, false)) || (g === 'jungle' && load('bpt-eboss-' + player, false)) || (g === 'sea' && load('bpt-oboss-' + player, false)) ? ' 👑' : '');
 }
 // two layouts: tall for phones, wide for bigger screens; numbers are spots on the drawing
 const LAYOUTS = {
@@ -1142,14 +1211,16 @@ function start(){
   const boss = bossNext && game === 'balloon'; bossNext = false;
   const usb = usBossNext && game === 'usa'; usBossNext = false;
   const ebs = eBossNext && game === 'jungle'; eBossNext = false;
-  S = {eboss: ebs ? buildEBoss() : null, usboss: usb ? {order: shuffled(STATES), i: 0, wait: 1.5} : null, boss: boss ? buildBoss() : null, items: [], used: new Set(), score: 0, streak: 0, timeLeft: GAME_SECONDS, missed: 0, spawnIn: .3, pops: 0, running: true, paused: false, lock: null};
+  const obs = oBossNext && game === 'sea'; oBossNext = false;
+  S = {oboss: obs ? buildOBoss() : null, eboss: ebs ? buildEBoss() : null, usboss: usb ? {order: shuffled(STATES), i: 0, wait: 1.5} : null, boss: boss ? buildBoss() : null, items: [], used: new Set(), score: 0, streak: 0, timeLeft: GAME_SECONDS, missed: 0, spawnIn: .3, pops: 0, running: true, paused: false, lock: null};
   go('play'); $('over').hidden = true;
   $('who').textContent = player; $('who').hidden = false;
   $('pauseBtn').textContent = 'Pause'; $('pauseBtn').hidden = false; $('quitBtn').hidden = false;
   document.body.classList.add('playing');
   $('usbBar').hidden = !S.usboss; if (S.usboss) usBossBar();
+  $('oboss').hidden = !S.oboss; if (S.oboss){ octoMood('calm'); oSay('Bloop bloop! Ready?'); obBar(); }
   $('eboss').hidden = !S.eboss; if (S.eboss){ eSay('Here they come!'); eBar(); $('elephant').classList.remove('trumpet', 'stomp'); stage.classList.remove('quake'); }
-  $('timer').hidden = game === 'finger' || !!S.boss || !!S.usboss || !!S.eboss; $('pauseBtn').hidden = game === 'finger';
+  $('timer').hidden = game === 'finger' || !!S.boss || !!S.usboss || !!S.eboss || !!S.oboss; $('pauseBtn').hidden = game === 'finger';
   $('boss').hidden = !S.boss; if (S.boss){ $('monster').style.left = $('bossSay').style.left = ''; bossMood('calm', 'Ready? Here I come!'); bossHp(); }
   updateStats(); focusTyper();
   cancelAnimationFrame(raf);
@@ -1389,7 +1460,7 @@ function fingerDone(){
   $('over').hidden = false; endPlay();
 }
 function clearThings(){
-  stage.querySelectorAll('.balloon,.animal,.pin,.burst,.note,.round-banner').forEach(n => n.remove());
+  stage.querySelectorAll('.balloon,.animal,.pin,.burst,.note,.round-banner,.bigwave').forEach(n => n.remove());
   for (const k in MAPS){ Object.values(MAPS[k].paths).forEach(p => p.classList.remove('active', 'found', 'hint', 'missed')); if (MAPS[k].dots) MAPS[k].dots.innerHTML = ''; }
   kb.querySelectorAll('.hot').forEach(k => k.classList.remove('hot'));
 }
@@ -1673,8 +1744,143 @@ function eBossDone(){
   $('nextBtn').hidden = true; $('over').hidden = false; endPlay();
 }
 
+/* ---------- sea boss: giant octopus ---------- */
+// the octopus flings 50 different sea creatures at mixed speeds, with 3 big waves in between
+let oBossNext = false;
+const OB_LIVES = 3, OB_TOTAL = 50, OB_SLOTS = [.2, .33, .46, .59, .72, .85];
+function oBossUnlocked(){ return isDad() || +load('bpt-lv-' + player + '-sea', -1) >= SPEED_ORDER.length - 1; }
+function renderOBossBox(){
+  const box = $('oBossBox'); box.hidden = game !== 'sea'; if (box.hidden) return;
+  const done = +load('bpt-lv-' + player + '-sea', -1) + 1, beaten = load('bpt-oboss-' + player, false);
+  $('oBossBtn').disabled = !oBossUnlocked();
+  $('oBossInfo').textContent = !oBossUnlocked() ? `Locked. Pass all 5 Sea World levels to unlock (${done}/5 done).`
+    : (beaten ? 'Beaten 👑 Play again any time! ' : '') + 'A giant octopus flings 50 sea creatures and sends 3 big waves. You can miss 3.';
+}
+function buildOBoss(){
+  const phases = [
+    {n: 10, gap: 3, speeds: ['superslow'], mood: 'calm', say: 'Bloop! Catch my friends!'},
+    {wave: 5, speed: 'slow', num: 1},
+    {n: 10, gap: 3, speeds: ['superslow', 'slow', 'medium'], mood: 'calm', say: 'Hee hee! Fast and slow!'},
+    {wave: 6, speed: 'medium', num: 2},
+    {n: 10, gap: 2.5, speeds: ['slow', 'medium', 'fast'], mood: 'angry', say: 'GRRR! Take that!'},
+    {wave: 7, speed: 'fast', num: 3},
+    {n: 2, gap: 1.5, speeds: ['super'], mood: 'mad', say: 'LAST ONES!!!'}
+  ];
+  return {phases, pi: -1, k: 0, wait: 1.5, pool: shuffled(SEA), waves: []};
+}
+function octoMood(mood){ const o = $('octo'); o.classList.remove('angry', 'mad', 'dizzy', 'shout'); if (mood && mood !== 'calm') o.classList.add(mood); }
+function oSay(text, shout){ const b = $('oSay'); b.textContent = text || ''; b.classList.toggle('shout', !!shout); }
+function octoFace(cls, ms){ const o = $('octo'); o.classList.add(cls); clearTimeout(o['_' + cls]); o['_' + cls] = setTimeout(() => o.classList.remove(cls), ms); }
+function bloopSound(){
+  if (!audio) return;
+  try { const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(260, t); o.frequency.exponentialRampToValueAtTime(900, t + .14);
+    g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + .2);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .22); } catch(e){}
+}
+function whooshSound(){
+  if (!audio) return;
+  try { const t = audio.currentTime, n = audio.sampleRate * 2, buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const src = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain();
+    src.buffer = buf; f.type = 'bandpass'; f.Q.value = .8;
+    f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(1600, t + .8); f.frequency.exponentialRampToValueAtTime(250, t + 2);
+    g.gain.setValueAtTime(.001, t); g.gain.exponentialRampToValueAtTime(.5, t + .4); g.gain.exponentialRampToValueAtTime(.001, t + 2);
+    src.connect(f).connect(g).connect(audio.destination); src.start(t); src.stop(t + 2); } catch(e){}
+}
+function growlSound(){
+  if (!audio) return;
+  try { const t = audio.currentTime, o = audio.createOscillator(), lfo = audio.createOscillator(), lg = audio.createGain(), f = audio.createBiquadFilter(), g = audio.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(110, t); o.frequency.linearRampToValueAtTime(75, t + .9);
+    lfo.frequency.value = 22; lg.gain.value = 18; lfo.connect(lg).connect(o.frequency);
+    f.type = 'lowpass'; f.frequency.value = 700;
+    g.gain.setValueAtTime(.001, t); g.gain.exponentialRampToValueAtTime(.35, t + .08); g.gain.exponentialRampToValueAtTime(.001, t + 1);
+    o.connect(f).connect(g).connect(audio.destination); [o, lfo].forEach(x => { x.start(t); x.stop(t + 1.05); }); } catch(e){}
+}
+function octoPick(){
+  const O = S.oboss;
+  let i = O.pool.findIndex(a => !S.items.some(x => x.text[0] === a[0][0]));
+  if (i < 0) i = 0;
+  return O.pool.splice(i, 1)[0];
+}
+function octoCreature(item, speed, slot, x){
+  const [name, emoji, , filter] = item, W = stage.clientWidth;
+  const el = document.createElement('div'); el.className = 'animal';
+  el.innerHTML = `<div class="tag"></div><div class="sprite swim"><span${filter ? ` style="filter:${filter}"` : ''}>${emoji}</span></div>`;
+  const a = {id: nextId++, text: name, typed: 0, lane: 'm', slot, yf: OB_SLOTS[slot], dir: -1, x: x == null ? W - 170 : x, prog: 0, el,
+    secs: CROSS[speed] * (1 + Math.max(0, name.replace(/ /g, '').length - 4) * .08)};
+  stage.appendChild(el); S.items.push(a); renderText(a); placeAnimal(a);
+  return a;
+}
+function octoThrow(speed){
+  const busy = S.items.filter(a => a.prog < .3).map(a => a.slot);
+  const free = OB_SLOTS.map((_, j) => j).filter(j => !busy.includes(j));
+  const slot = free.length ? free[Math.random() * free.length | 0] : Math.random() * OB_SLOTS.length | 0;
+  // the tentacle nearest that row does the throwing
+  const t = $('octo').querySelector(`.t${[1, 2, 3, 2, 3, 4][slot]}`);
+  t.classList.remove('throw'); void t.getBoundingClientRect(); t.classList.add('throw');
+  bloopSound(); octoCreature(octoPick(), speed, slot); obBar();
+}
+function octoWave(P){
+  const W = stage.clientWidth, O = S.oboss;
+  octoMood(P.num === 3 ? 'mad' : 'angry'); octoFace('shout', 1600); growlSound();
+  oSay(P.num === 3 ? 'BIGGEST WAVE!!!' : P.num === 2 ? 'BIGGER WAVE!' : 'BIG WAVE!', true); speak('Big wave!');
+  setTimeout(whooshSound, 500);
+  // the wave and its creatures start just off the right edge and travel together
+  const x0 = W + 30, secs = CROSS[P.speed];
+  const wv = document.createElement('div'); wv.className = 'bigwave';
+  wv.innerHTML = '<svg viewBox="0 0 340 600" preserveAspectRatio="none"><path d="M40 0 C-10 60 50 110 10 170 C-30 240 40 290 0 360 C-30 430 30 490 0 600 H340 V0Z" fill="#fff" opacity=".85"/><path d="M70 0 C20 60 80 110 40 170 C0 240 70 290 30 360 C0 430 60 490 30 600 H340 V0Z" fill="#2b8fd0" opacity=".8"/><path d="M120 0 C80 70 130 120 95 190 C60 260 120 320 90 400 C70 470 110 520 95 600 H340 V0Z" fill="#1d6fae" opacity=".7"/><g fill="#fff" opacity=".9"><circle cx="22" cy="80" r="9"/><circle cx="8" cy="200" r="7"/><circle cx="20" cy="330" r="10"/><circle cx="6" cy="470" r="8"/></g></svg>';
+  stage.appendChild(wv);
+  O.waves.push({el: wv, x: x0 - 50, secs});
+  const slots = shuffled(OB_SLOTS.map((_, j) => j));
+  for (let i = 0; i < P.wave; i++) octoCreature(octoPick(), P.speed, i < slots.length ? slots[i] : slots[i - slots.length], x0 + (i >= slots.length ? 70 : 0));
+  obBar();
+}
+function oBossTick(dt){
+  const O = S.oboss, W = stage.clientWidth, span = W + 140;
+  for (const w of [...O.waves]){
+    w.x -= span / w.secs * dt; w.el.style.transform = `translateX(${w.x}px)`;
+    if (w.x < -400){ w.el.remove(); O.waves.splice(O.waves.indexOf(w), 1); }
+  }
+  O.wait -= dt;
+  let P = O.phases[O.pi];
+  const finished = !P || O.k >= (P.n || 1);
+  if (finished){
+    if (S.items.length || O.wait > 0) return; // wait for the sea to clear
+    O.pi++; O.k = 0; P = O.phases[O.pi];
+    if (!P) return oBossDone();
+    if (P.wave){ octoWave(P); O.k = 1; O.wait = 2.5; return; }
+    octoMood(P.mood); oSay(P.say, P.mood !== 'calm'); O.wait = 1.4; return;
+  }
+  if (O.wait > 0) return;
+  if (O.k === 0 && P.mood === 'calm') oSay('');
+  octoThrow(P.speeds[Math.random() * P.speeds.length | 0]); O.k++; O.wait = P.gap;
+}
+function obBar(){
+  const left = OB_TOTAL - S.pops - S.missed;
+  $('obHp').style.width = Math.max(0, left / OB_TOTAL * 100) + '%';
+  $('obLeft').textContent = `${left} left`;
+  const lv = Math.max(0, OB_LIVES - S.missed);
+  $('obLives').textContent = '♥'.repeat(lv) + '♡'.repeat(OB_LIVES - lv);
+}
+function oBossDone(){
+  S.running = false; cancelAnimationFrame(raf);
+  const win = S.missed <= OB_LIVES;
+  if (!win){ for (const a of S.items) a.el.remove(); S.items = []; }
+  S.oboss.waves.forEach(w => w.el.remove()); S.oboss.waves = [];
+  if (win) save('bpt-oboss-' + player, true);
+  const best = getBest(), isBest = S.score > best; if (isBest) setBest(S.score);
+  if (win){ octoMood('dizzy'); oSay('Bloop... you win!'); } else { octoMood('calm'); oSay('Hee hee! Bloop bloop!'); }
+  beep(win ? 780 : 300, .5);
+  $('overTitle').textContent = win ? `You beat the Giant Octopus, ${player}! 👑` : 'Game over! The octopus wins this time.';
+  $('overText').textContent = win
+    ? `You named ${S.pops} of ${OB_TOTAL} sea creatures and scored ${S.score}.` + (isBest ? ' That is a new best!' : '')
+    : `${S.missed} sea creatures got away. You can miss 3, but the 4th one ends the battle. You named ${S.pops}.`;
+  $('nextBtn').hidden = true; $('over').hidden = false; endPlay();
+}
+
 function renderBossBox(){
-  renderSongBox(); renderUsBossBox(); renderEBossBox();
+  renderSongBox(); renderUsBossBox(); renderEBossBox(); renderOBossBox();
   const box = $('bossBox'); box.hidden = game !== 'balloon'; if (box.hidden) return;
   const done = KINDS.balloon.reduce((t, k) => t + (+load('bpt-lv-' + player + '-' + k, -1) + 1), 0), open = bossUnlocked(), beaten = load('bpt-boss-' + player, false);
   $('bossBtn').disabled = !open;
@@ -1769,7 +1975,7 @@ function renderText(b){
 function tick(now){
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   if (S.running && !S.paused){
-    if (!S.boss && !S.usboss && !S.eboss){ S.timeLeft -= dt; updateTime(); if (S.timeLeft <= 0){ gameOver(); return; } }
+    if (!S.boss && !S.usboss && !S.eboss && !S.oboss){ S.timeLeft -= dt; updateTime(); if (S.timeLeft <= 0){ gameOver(); return; } }
     const boost = 1 + Math.min(.35, S.pops * .008);
     S.spawnIn -= dt;
     if (S.usboss){ usBossTick(dt); if (!S.running) return; }
@@ -1781,11 +1987,12 @@ function tick(now){
       }
     } else if (game !== 'balloon'){
       if (S.eboss){ eBossTick(dt); if (!S.running) return; }
+      else if (S.oboss){ oBossTick(dt); if (!S.running) return; }
       else if (S.spawnIn <= 0 && S.items.length < 3){ spawnAnimal(); S.spawnIn = Math.max(1.2, 2.6 - S.pops * .02) * SPAWN[speedKey]; }
       const W = stage.clientWidth, span = W + 140;
       for (const a of [...S.items]){
         const secs = a.secs || CROSS[speedKey] * (1 + Math.max(0, a.text.length - 4) * .08);
-        a.x += a.dir * span / secs * (S.eboss ? 1 : boost) * dt;
+        a.x += a.dir * span / secs * (S.eboss || S.oboss ? 1 : boost) * dt;
         a.prog = a.dir > 0 ? (a.x + 70) / span : (W + 70 - a.x) / span;
         placeAnimal(a);
         if (a.prog >= 1) escape(a);
@@ -1814,6 +2021,7 @@ function escape(b){
   remove(b); b.el.remove();
   S.missed++; S.streak = 0; beep(180, .3, 'sine'); updateStats();
   if (S.usboss) usBossMiss(b);
+  if (S.oboss){ obBar(); const h = $('obLives'); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit'); octoFace('shout', 500); if (S.missed > OB_LIVES) oBossDone(); }
   if (S.eboss){ eBar(); const h = $('ebLives'); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit'); if (S.missed > EB_LIVES) eBossDone(); }
   if (S.boss){
     bossHp();
@@ -1841,6 +2049,7 @@ function pop(b){
   if (S.boss) bossHp();
   if (S.usboss){ S.usboss.wait = .6; usBossBar(); }
   if (S.eboss) eBar();
+  if (S.oboss){ obBar(); octoFace('ouch', 450); }
 }
 
 function oops(){
@@ -1954,7 +2163,8 @@ typer.addEventListener('focus', () => setTimeout(fitStage, 300));
 typer.addEventListener('blur', () => setTimeout(fitStage, 100));
 
 $('startBtn').addEventListener('click', start);
-$('againBtn').addEventListener('click', () => { if (S && S.boss) bossNext = true; if (S && S.song) songNext = true; if (S && S.usboss) usBossNext = true; if (S && S.eboss) eBossNext = true; start(); });
+$('againBtn').addEventListener('click', () => { if (S && S.boss) bossNext = true; if (S && S.song) songNext = true; if (S && S.usboss) usBossNext = true; if (S && S.eboss) eBossNext = true; if (S && S.oboss) oBossNext = true; start(); });
+$('oBossBtn').addEventListener('click', () => { if (!oBossUnlocked()) return; oBossNext = true; start(); });
 $('eBossBtn').addEventListener('click', () => { if (!eBossUnlocked()) return; eBossNext = true; start(); });
 $('usBossBtn').addEventListener('click', () => { if (!usBossUnlocked()) return; usBossNext = true; start(); });
 $('songBtn').addEventListener('click', () => { if (!songUnlocked()) return; songNext = true; start(); });
