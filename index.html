@@ -954,6 +954,7 @@ const SPAWN = {superslow: 1.5, slow: 1.2, medium: 1, fast: .85, super: .7}; // s
 // games 1-6: each speed is a level; pass a level to unlock the next one
 const SPEED_ORDER = ['superslow', 'slow', 'medium', 'fast', 'super'];
 const SPEED_NAMES = {superslow: 'Super slow', slow: 'Slow', medium: 'Medium', fast: 'Fast', super: 'Super fast'};
+const BOSS_LV = SPEED_ORDER.indexOf('fast'); // pass up to Fast to open a boss; Super fast is a bonus level
 const PASS_RATE = .8, PASS_MIN = 8; // catch at least 8 of every 10 that appear, and at least 8 in all
 const ROWS = ['qwertyuiop','asdfghjkl','zxcvbnm'];
 const GAME_SECONDS = 120;
@@ -989,8 +990,8 @@ function renderSpeedLevels(){
   if (i < 0 || i > open) i = open;
   speedKey = SPEED_ORDER[i];
   $('speeds').innerHTML = SPEED_ORDER.map((k, j) =>
-    `<button type="button" data-speed="${k}" aria-pressed="${j === i}" ${j > open ? 'disabled' : ''}>${j + 1}. ${SPEED_NAMES[k]}` +
-    `<small>${j > open ? 'Locked' : j <= done ? 'Passed ✓' : 'Not passed yet'}</small></button>`).join('');
+    `<button type="button" data-speed="${k}" aria-pressed="${j === i}" ${j > open ? 'disabled' : ''}>${j + 1}. ${SPEED_NAMES[k]}${k === 'super' ? ' ⭐ Bonus' : ''}` +
+    `<small>${k === 'super' ? 'Just for fun · ' : ''}${j > open ? 'Locked' : j <= done ? 'Passed ✓' : 'Not passed yet'}</small></button>`).join('');
 }
 function showBest(){
   renderBossBox(); // the boss card belongs to Balloon Pop only
@@ -1714,17 +1715,17 @@ function bossDone(){
     : `${S.missed} balloons got away. You can miss 3, but the 4th one ends the battle. You popped ${S.pops} and scored ${S.score}.`;
   $('nextBtn').hidden = true; $('over').hidden = false; endPlay();
 }
-function bossUnlocked(){ return isDad() || KINDS.balloon.every(k => +load('bpt-lv-' + player + '-' + k, -1) >= SPEED_ORDER.length - 1); }
+function bossUnlocked(){ return isDad() || KINDS.balloon.every(k => +load('bpt-lv-' + player + '-' + k, -1) >= BOSS_LV); }
 /* ---------- usa map boss: state memory ---------- */
 // all 50 states, one at a time: the name shows for 1 second, then the player types it from memory
 let usBossNext = false;
 const USB_LIVES = 3, USB_SHOW = 1;
-function usBossUnlocked(){ return isDad() || +load('bpt-lv-' + player + '-usa-states', -1) >= SPEED_ORDER.length - 1; }
+function usBossUnlocked(){ return isDad() || +load('bpt-lv-' + player + '-usa-states', -1) >= BOSS_LV; }
 function renderUsBossBox(){
   const box = $('usBossBox'); box.hidden = game !== 'usa'; if (box.hidden) return;
-  const done = +load('bpt-lv-' + player + '-usa-states', -1) + 1, beaten = load('bpt-usboss-' + player, false);
+  const done = Math.min(BOSS_LV + 1, +load('bpt-lv-' + player + '-usa-states', -1) + 1), beaten = load('bpt-usboss-' + player, false);
   $('usBossBtn').disabled = !usBossUnlocked();
-  $('usBossInfo').textContent = !usBossUnlocked() ? `Locked. Pass all 5 States levels to unlock (${done}/5 done).`
+  $('usBossInfo').textContent = !usBossUnlocked() ? `Locked. Pass States levels 1–4 to unlock (${done}/4 done). Super fast is a bonus level.`
     : (beaten ? 'Beaten 👑 Play again any time! ' : '') + 'Each state name shows for 1 second, then type it from memory. All 50 states, faster and faster. You can miss 3.';
 }
 function usBossBar(){
@@ -1782,12 +1783,12 @@ function usBossDone(){
 // 50 animals walk out past a huge elephant, in the order the boss calls them
 let eBossNext = false;
 const EB_LIVES = 3, EB_TOTAL = 50, EB_SLOTS = [.22, .38, .54, .7, .86];
-function eBossUnlocked(){ return isDad() || +load('bpt-lv-' + player + '-jungle', -1) >= SPEED_ORDER.length - 1; }
+function eBossUnlocked(){ return isDad() || +load('bpt-lv-' + player + '-jungle', -1) >= BOSS_LV; }
 function renderEBossBox(){
   const box = $('eBossBox'); box.hidden = game !== 'jungle'; if (box.hidden) return;
-  const done = +load('bpt-lv-' + player + '-jungle', -1) + 1, beaten = load('bpt-eboss-' + player, false);
+  const done = Math.min(BOSS_LV + 1, +load('bpt-lv-' + player + '-jungle', -1) + 1), beaten = load('bpt-eboss-' + player, false);
   $('eBossBtn').disabled = !eBossUnlocked();
-  $('eBossInfo').textContent = !eBossUnlocked() ? `Locked. Pass all 5 Jungle levels to unlock (${done}/5 done).`
+  $('eBossInfo').textContent = !eBossUnlocked() ? `Locked. Pass Jungle levels 1–4 to unlock (${done}/4 done). Super fast is a bonus level.`
     : (beaten ? 'Beaten 👑 Play again any time! ' : '') + '50 animals charge past a huge elephant. You can miss 3.';
 }
 function buildEBoss(){
@@ -1900,12 +1901,12 @@ function eBossDone(){
 // the octopus flings 50 different sea creatures at mixed speeds, with 3 big waves in between
 let oBossNext = false;
 const OB_LIVES = 3, OB_TOTAL = 50, OB_SLOTS = [.2, .33, .46, .59, .72, .85];
-function oBossUnlocked(){ return isDad() || +load('bpt-lv-' + player + '-sea', -1) >= SPEED_ORDER.length - 1; }
+function oBossUnlocked(){ return isDad() || +load('bpt-lv-' + player + '-sea', -1) >= BOSS_LV; }
 function renderOBossBox(){
   const box = $('oBossBox'); box.hidden = game !== 'sea'; if (box.hidden) return;
-  const done = +load('bpt-lv-' + player + '-sea', -1) + 1, beaten = load('bpt-oboss-' + player, false);
+  const done = Math.min(BOSS_LV + 1, +load('bpt-lv-' + player + '-sea', -1) + 1), beaten = load('bpt-oboss-' + player, false);
   $('oBossBtn').disabled = !oBossUnlocked();
-  $('oBossInfo').textContent = !oBossUnlocked() ? `Locked. Pass all 5 Sea World levels to unlock (${done}/5 done).`
+  $('oBossInfo').textContent = !oBossUnlocked() ? `Locked. Pass Sea World levels 1–4 to unlock (${done}/4 done). Super fast is a bonus level.`
     : (beaten ? 'Beaten 👑 Play again any time! ' : '') + 'A giant octopus flings 50 sea creatures and sends 3 big waves. You can miss 3.';
 }
 function buildOBoss(){
@@ -2043,12 +2044,12 @@ const PB_WAVES = [
   {n: 12, gap: 2.2, speeds: ['medium', 'fast'], two: .4, burst: 5, burstSpeed: 'fast', say: 'GRRRAAAH! Not my last one!'}
 ];
 const PB_TOTAL = PB_WAVES.reduce((t, w) => t + w.n + w.burst, 0); // 50
-function pBossUnlocked(){ return isDad() || +load('bpt-lv-' + player + '-arctic', -1) >= SPEED_ORDER.length - 1; }
+function pBossUnlocked(){ return isDad() || +load('bpt-lv-' + player + '-arctic', -1) >= BOSS_LV; }
 function renderPBossBox(){
   const box = $('pBossBox'); box.hidden = game !== 'arctic'; if (box.hidden) return;
-  const done = +load('bpt-lv-' + player + '-arctic', -1) + 1, beaten = load('bpt-pboss-' + player, false);
+  const done = Math.min(BOSS_LV + 1, +load('bpt-lv-' + player + '-arctic', -1) + 1), beaten = load('bpt-pboss-' + player, false);
   $('pBossBtn').disabled = !pBossUnlocked();
-  $('pBossInfo').textContent = !pBossUnlocked() ? `Locked. Pass all 5 Arctic levels to unlock (${done}/5 done).`
+  $('pBossInfo').textContent = !pBossUnlocked() ? `Locked. Pass Arctic levels 1–4 to unlock (${done}/4 done). Super fast is a bonus level.`
     : (beaten ? 'Beaten 👑 Play again any time! ' : '') + 'Type Santa\'s presents to break 3 icebergs and drop the bear in the sea. You can miss 3.';
 }
 function pSay(text, shout){ const b = $('pSay'); b.textContent = text || ''; b.classList.toggle('shout', !!shout); }
@@ -2199,12 +2200,12 @@ const WB_LEGS = [
   {n: 14, speeds: ['medium', 'fast'], storm: 3, stormSpeed: 'fast', say: 'You will never make it home!'}
 ];
 const WB_TOTAL = WB_LEGS.reduce((t, l) => t + l.n + l.storm, 0); // 50
-function wBossUnlocked(){ return isDad() || +load('bpt-lv-' + player + '-world', -1) >= SPEED_ORDER.length - 1; }
+function wBossUnlocked(){ return isDad() || +load('bpt-lv-' + player + '-world', -1) >= BOSS_LV; }
 function renderWBossBox(){
   const box = $('wBossBox'); box.hidden = game !== 'world'; if (box.hidden) return;
-  const done = +load('bpt-lv-' + player + '-world', -1) + 1, beaten = load('bpt-wboss-' + player, false);
+  const done = Math.min(BOSS_LV + 1, +load('bpt-lv-' + player + '-world', -1) + 1), beaten = load('bpt-wboss-' + player, false);
   $('wBossBtn').disabled = !wBossUnlocked();
-  $('wBossInfo').textContent = !wBossUnlocked() ? `Locked. Pass all 5 World Map levels to unlock (${done}/5 done).`
+  $('wBossInfo').textContent = !wBossUnlocked() ? `Locked. Pass World Map levels 1–4 to unlock (${done}/4 done). Super fast is a bonus level.`
     : (beaten ? 'Beaten 👑 Fly again any time! ' : '') + 'Fly around the world: type each country before the plane lands. Watch out for Captain Storm! You can miss 3.';
 }
 function wSay(text, shout){ const b = $('wSay'); b.textContent = text || ''; b.classList.toggle('shout', !!shout); }
@@ -2329,9 +2330,9 @@ function wBossDone(){
 function renderBossBox(){
   renderSongBox(); renderUsBossBox(); renderEBossBox(); renderOBossBox(); renderPBossBox(); renderWBossBox();
   const box = $('bossBox'); box.hidden = game !== 'balloon'; if (box.hidden) return;
-  const done = KINDS.balloon.reduce((t, k) => t + (+load('bpt-lv-' + player + '-' + k, -1) + 1), 0), open = bossUnlocked(), beaten = load('bpt-boss-' + player, false);
+  const done = KINDS.balloon.reduce((t, k) => t + Math.min(BOSS_LV + 1, +load('bpt-lv-' + player + '-' + k, -1) + 1), 0), open = bossUnlocked(), beaten = load('bpt-boss-' + player, false);
   $('bossBtn').disabled = !open;
-  $('bossInfo').textContent = !open ? `Locked. Pass all 20 Balloon Pop levels to unlock (${done}/20 done).`
+  $('bossInfo').textContent = !open ? `Locked. Pass levels 1–4 in every practice choice to unlock (${done}/16 done). Super fast is a bonus level.`
     : beaten ? 'Beaten 👑 Fight again any time! You can miss 3 balloons.' : '60 balloons, angry waves and a super mad finish! You can miss 3 balloons.';
 }
 
@@ -2581,7 +2582,7 @@ function gameOver(){
   $('overTitle').textContent = passed ? `Level ${lv + 1} passed, ${player}!` : `Time's up! Nice try, ${player}!`;
   $('overText').textContent = `You ${what} ${S.pops} of ${seen} ${things(seen)} and scored ${S.score}.` +
     (isBest ? ' That is a new best!' : best ? ` Best is ${best}.` : '') +
-    (passed ? (last ? ' You passed every level!' : ` Level ${lv + 2} (${SPEED_NAMES[SPEED_ORDER[lv + 1]]}) is unlocked.`)
+    (passed ? (last ? ' You passed every level!' : ` ${lv + 1 === BOSS_LV + 1 ? `Bonus level ${lv + 2} (Super fast) is unlocked, just for fun!` : `Level ${lv + 2} (${SPEED_NAMES[SPEED_ORDER[lv + 1]]}) is unlocked.`}`)
             : ` To pass, catch at least 8 out of every 10${S.pops < PASS_MIN ? ', and at least 8 in all' : ''}.`);
   $('nextBtn').hidden = !passed || last;
   $('over').hidden = false; updateKeyHint(); endPlay();
