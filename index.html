@@ -229,6 +229,48 @@ header.top{margin-bottom:12px}
 .song-card button{background:#ff8a00;box-shadow:0 3px 0 #c46a00}
 @media(prefers-reduced-motion:reduce){.maestro,.maestro.crazy{animation:none}}
 
+/* arctic boss: big bad polar bear */
+.pboss{position:absolute;inset:0;pointer-events:none}
+.pboss .boss-bar{z-index:5;background:rgba(10,30,60,.6);border-radius:14px;padding:4px 10px}
+.pboss .boss-bar .lives{color:#ff3b5c;font-size:22px;letter-spacing:2px;background:#fff;border-radius:12px;padding:0 8px;text-shadow:none;line-height:1.3}
+.pboss .boss-bar .lives.hit{animation:pulse .3s}
+.santa{position:absolute;top:44px;left:0;z-index:4;font-size:38px;line-height:1;display:flex;align-items:flex-end;white-space:nowrap}
+.santa .sl{font-size:46px;margin-left:2px}.santa .sc{font-size:34px;margin-left:-40px;margin-bottom:12px}
+.santa.flip{transform-origin:center}
+.santa.flip>span{display:inline-block;transform:scaleX(-1)}
+.bergs{position:absolute;right:10px;bottom:3%;width:clamp(300px,34vw,360px);height:auto;z-index:2;overflow:visible}
+.bergs .crack{fill:none;stroke:#2f6aa3;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}
+.bergs .berg.k1 .c1,.bergs .berg.k2 .c1,.bergs .berg.k2 .c2,.bergs .berg.k3 .crack{opacity:1}
+.bergs .berg{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.6s ease-in,opacity 1.6s ease-in}
+.bergs .berg.broken{transform:translateY(120px) rotate(18deg);opacity:0}
+.bergs .berg.shake{animation:bshake .12s linear 6}
+@keyframes bshake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.bear-wrap{position:absolute;right:calc(10px + clamp(300px,34vw,360px) * .5);bottom:calc(3% + clamp(300px,34vw,360px) * .3);width:clamp(170px,20vw,210px);transform:translateX(50%);z-index:1;transition:transform .8s ease-in-out}
+.pbear{width:100%;height:auto;overflow:visible;animation:pbob 1.4s ease-in-out infinite alternate}
+@keyframes pbob{to{transform:translateY(-6px)}}
+.pbear .pb{fill:#f4f0e8;stroke:#cfc6b8;stroke-width:3}.pbear .pf{fill:#e6ddd0}
+.pbear .parm{fill:none;stroke:#f4f0e8;stroke-width:26;stroke-linecap:round}
+.pbear .pbrow{stroke:#2a1d4a;stroke-width:6;stroke-linecap:round}
+.pbear .worry{opacity:0}
+.pbear.roaring{animation:proar .5s ease-in-out 3}
+@keyframes proar{50%{transform:scale(1.06) rotate(-2deg)}}
+.pbear.wobble{animation:pwobble .35s ease-in-out 5}
+@keyframes pwobble{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.pbear.wobble .roar,.pbear.falling .roar{opacity:0}.pbear.wobble .worry,.pbear.falling .worry{opacity:1}
+.pbear.wobble .pbrow,.pbear.falling .pbrow{opacity:0}
+.bear-wrap.fall{transition:transform 1.4s cubic-bezier(.5,-.3,.9,.6);transform:translateX(50%) translateY(260px) rotate(-40deg)}
+.splash{position:absolute;right:clamp(120px,16vw,200px);bottom:8%;z-index:6;font-size:44px;font-weight:700;color:#fff;text-shadow:0 3px 0 #2f6aa3,0 0 20px #4b8fc9;animation:gopop .5s ease-out}
+.p-say{position:absolute;right:clamp(260px,30vw,330px);bottom:calc(3% + clamp(300px,34vw,360px) * .3 + clamp(170px,20vw,210px));z-index:5;background:#fff;color:#2a1d4a;font-weight:700;border-radius:16px;padding:6px 14px;white-space:nowrap;box-shadow:0 4px 0 rgba(0,0,0,.15);font-size:17px}
+.p-say:empty{display:none}
+.p-say.shout{color:#d92b2b;font-size:28px}
+.gift{position:absolute;left:0;top:0;z-index:3;display:grid;justify-items:center;gap:2px;width:120px;margin-left:-60px}
+.gift .sprite{font-size:40px;animation:sway 1.4s ease-in-out infinite alternate;transform-origin:50% 0}
+.gift.caught{animation:caught .35s ease-out forwards}
+.snowball{position:absolute;z-index:6;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#d6e8f7);box-shadow:0 2px 4px rgba(0,0,0,.25);transition:left .55s linear,top .55s cubic-bezier(.5,0,.9,.6);pointer-events:none}
+.pb-card{background:linear-gradient(135deg,#e3f2ff,#f5f0ea)}
+.pb-card button{background:#3b7dd8;box-shadow:0 3px 0 #285ea8}
+@media(prefers-reduced-motion:reduce){.pbear,.pbear.roaring,.pbear.wobble,.gift .sprite,.bergs .berg.shake{animation:none}}
+
 /* sea boss: giant octopus */
 .oboss{position:absolute;inset:0;pointer-events:none}
 .oboss .boss-bar{z-index:5;background:rgba(10,40,70,.55);border-radius:14px;padding:4px 10px}
@@ -489,6 +531,11 @@ button[aria-pressed=true]{background:#ffd34d;color:#3a2a00}
         <div class="bc-text"><b>Boss battle</b><small id="bossInfo"></small></div>
         <button type="button" id="bossBtn">Fight!</button>
       </div>
+      <div class="boss-card pb-card" id="pBossBox" hidden>
+        <span class="bc-ico">🐻‍❄️</span>
+        <div class="bc-text"><b>Boss: Big Bad Polar Bear</b><small id="pBossInfo"></small></div>
+        <button type="button" id="pBossBtn">Play!</button>
+      </div>
       <div class="boss-card ob-card" id="oBossBox" hidden>
         <span class="bc-ico">🐙</span>
         <div class="bc-text"><b>Boss: Giant Octopus</b><small id="oBossInfo"></small></div>
@@ -591,6 +638,37 @@ button[aria-pressed=true]{background:#ffd34d;color:#3a2a00}
     </div>
     <div class="world-scene" id="worldScene"><p class="map-note">Loading the map…</p></div>
     <div class="world-scene" id="usScene"><p class="map-note">Loading the map…</p></div>
+    <div class="pboss" id="pboss" hidden>
+      <div class="boss-bar"><span class="bb-name">🐻‍❄️ Big Bad Polar Bear</span><span id="pbWave">Wave 1 / 3</span><div class="hp"><i id="pbHp"></i></div><span id="pbLeft"></span><span class="lives" id="pbLives">♥♥♥</span></div>
+      <div class="santa" id="santa"><span>🦌</span><span>🦌</span><span class="sl">🛷</span><span class="sc">🎅</span></div>
+      <div class="p-say" id="pSay"></div>
+      <div class="bear-wrap" id="bearWrap"><svg class="pbear" id="pbear" viewBox="0 0 220 230" aria-hidden="true">
+          <ellipse cx="80" cy="214" rx="26" ry="12" class="pf"/><ellipse cx="140" cy="214" rx="26" ry="12" class="pf"/>
+          <path d="M48 96 q-30 -34 -26 -74" class="parm l"/><path d="M172 96 q30 -34 26 -74" class="parm r"/>
+          <g class="claws" fill="#3b3550"><path d="M14 22 l4 -12 l4 12z M22 18 l4 -12 l4 12z M30 22 l4 -12 l4 12z M186 22 l4 -12 l4 12z M194 18 l4 -12 l4 12z M202 22 l4 -12 l4 12z"/></g>
+          <ellipse cx="110" cy="150" rx="70" ry="70" class="pb"/>
+          <ellipse cx="110" cy="166" rx="42" ry="40" fill="#fff" opacity=".7"/>
+          <circle cx="66" cy="42" r="18" class="pb"/><circle cx="154" cy="42" r="18" class="pb"/>
+          <circle cx="66" cy="42" r="9" fill="#d9cfc4"/><circle cx="154" cy="42" r="9" fill="#d9cfc4"/>
+          <circle cx="110" cy="78" r="56" class="pb"/>
+          <ellipse cx="110" cy="100" rx="28" ry="22" fill="#f7f2ea"/>
+          <ellipse cx="110" cy="88" rx="11" ry="8" fill="#2a1d4a"/>
+          <circle cx="88" cy="68" r="7" fill="#2a1d4a"/><circle cx="132" cy="68" r="7" fill="#2a1d4a"/>
+          <circle cx="86" cy="66" r="2.2" fill="#fff"/><circle cx="130" cy="66" r="2.2" fill="#fff"/>
+          <path d="M72 52 l26 10 M148 52 l-26 10" class="pbrow"/>
+          <g class="roar"><path d="M92 102 q18 26 36 0 z" fill="#6b1d2f"/><path d="M96 103 l4 8 l4 -7z M116 104 l4 7 l4 -8z" fill="#fff"/></g>
+          <g class="worry"><ellipse cx="110" cy="108" rx="9" ry="7" fill="#6b1d2f"/></g>
+        </svg></div>
+      <svg class="bergs" id="bergs" viewBox="0 0 330 120" aria-hidden="true">
+          <g class="berg b1"><path d="M6 40 l22 -28 l28 6 l26 -12 l20 34 l4 70 h-104z" fill="#eaf6ff"/><path d="M6 40 l22 -28 l28 6 l26 -12 l20 34 z" fill="#fff"/><path d="M10 66 h96" stroke="#9fcbe8" stroke-width="4"/>
+            <path class="crack c1" d="M56 14 l-8 22 l12 10 l-10 20"/><path class="crack c2" d="M30 40 l14 14 l-6 18 l10 16"/><path class="crack c3" d="M88 30 l-12 18 l8 14 l-14 24"/></g>
+          <g class="berg b2"><path d="M112 40 l22 -28 l28 6 l26 -12 l20 34 l4 70 h-104z" fill="#eaf6ff"/><path d="M112 40 l22 -28 l28 6 l26 -12 l20 34 z" fill="#fff"/><path d="M116 66 h96" stroke="#9fcbe8" stroke-width="4"/>
+            <path class="crack c1" d="M162 14 l-8 22 l12 10 l-10 20"/><path class="crack c2" d="M136 40 l14 14 l-6 18 l10 16"/><path class="crack c3" d="M194 30 l-12 18 l8 14 l-14 24"/></g>
+          <g class="berg b3"><path d="M218 40 l22 -28 l28 6 l26 -12 l20 34 l4 70 h-104z" fill="#eaf6ff"/><path d="M218 40 l22 -28 l28 6 l26 -12 l20 34 z" fill="#fff"/><path d="M222 66 h96" stroke="#9fcbe8" stroke-width="4"/>
+            <path class="crack c1" d="M268 14 l-8 22 l12 10 l-10 20"/><path class="crack c2" d="M242 40 l14 14 l-6 18 l10 16"/><path class="crack c3" d="M300 30 l-12 18 l8 14 l-14 24"/></g>
+        </svg>
+      <div class="splash" id="splash" hidden>💦 SPLASH! 💦</div>
+    </div>
     <div class="oboss" id="oboss" hidden>
       <div class="boss-bar"><span class="bb-name">🐙 Giant Octopus</span><div class="hp"><i id="obHp"></i></div><span id="obLeft">50 left</span><span class="lives" id="obLives">♥♥♥</span></div>
       <div class="o-say" id="oSay"></div>
@@ -738,41 +816,51 @@ const SEA = [
   ['nori','🌿','f','brightness(.45)'],['wakame','🌿','f','hue-rotate(20deg)'],['skate','🪁','f','sepia(.8)'],['halibut','🐟','f','hue-rotate(60deg)'],['sole','🐟','f','hue-rotate(80deg)'],
   ['catfish','🐟','f','brightness(.6)'],['angler','🐡','f','brightness(.55)'],['goby','🐟','f','hue-rotate(250deg)'],['worm','🪱','f'],['limpet','🐚','f','grayscale(.5)']
 ];
-// 100 Arctic words, real and from the stories: s = sky, g = snow, w = ice and water
+// 100 kid-friendly Arctic words, each 8 letters or fewer, real and from the stories: s = sky, g = snow, w = ice and water
 const ARCTIC = [
-  ['santa','🎅','s'],['sleigh','🛷','s'],['reindeer','🦌','s'],['rudolph','🦌','s','saturate(1.4)'],['snowflake','❄️','s'],
-  ['snowstorm','🌨️','s'],['blizzard','🌨️','s','brightness(.85)'],['wind','🌬️','s'],['aurora','🌌','s'],['northern lights','🌌','s','hue-rotate(90deg)'],
-  ['moon','🌙','s'],['north star','⭐','s'],['star','🌟','s'],['angel','👼','s'],['snowy owl','🦉','s','grayscale(1) brightness(1.4)'],
-  ['arctic tern','🕊️','s'],['snow goose','🪿','s','grayscale(1) brightness(1.3)'],['ptarmigan','🐦','s','grayscale(1) brightness(1.5)'],['raven','🐦','s','brightness(.25)'],
-  ['snow fairy','🧚','s'],['ice dragon','🐉','s','hue-rotate(180deg)'],['midnight sun','☀️','s'],['polar night','🌑','s'],['sleigh bells','🔔','s'],['letter','✉️','s'],
+  // in the sky
+  ['santa','🎅','s'],['sleigh','🛷','s'],['reindeer','🦌','s'],['rudolph','🦌','s','saturate(1.4)'],['blizzard','🌨️','s','brightness(.85)'],
+  ['wind','🌬️','s'],['aurora','🌌','s'],['moon','🌙','s'],['star','🌟','s'],['angel','👼','s'],
+  ['snowy owl','🦉','s','grayscale(1) brightness(1.4)'],['raven','🐦','s','brightness(.25)'],['letter','✉️','s'],['snow','❄️','s'],['storm','🌨️','s'],
+  ['tern','🕊️','s'],['goose','🪿','s','grayscale(1) brightness(1.3)'],['fairy','🧚','s'],['dragon','🐉','s','hue-rotate(180deg)'],['sun','☀️','s'],
+  ['night','🌑','s'],['bells','🔔','s'],['frost','❄️','s','hue-rotate(40deg) brightness(.9)'],['jingle','🔔','s','hue-rotate(160deg)'],
+  // on the snow
   ['mrs claus','🤶','g'],['elf','🧝','g'],['present','🎁','g'],['gift','🎁','g','hue-rotate(120deg)'],['stocking','🧦','g'],
-  ['candy cane','🍬','g'],['gingerbread','🍪','g'],['milk','🥛','g'],['teddy bear','🧸','g'],['toy','🪀','g'],
-  ['snowman','⛄','g'],['christmas tree','🎄','g'],['pine tree','🌲','g'],['workshop','🏠','g'],['north pole','💈','g'],
+  ['milk','🥛','g'],['toy','🪀','g'],['snowman','⛄','g'],['pine tree','🌲','g'],['workshop','🏠','g'],
   ['mittens','🧤','g'],['scarf','🧣','g'],['parka','🧥','g'],['boots','👢','g'],['hot cocoa','☕','g'],
-  ['candle','🕯️','g'],['lantern','🏮','g'],['ribbon','🎀','g'],['snow globe','🔮','g','hue-rotate(160deg)'],['carol','🎶','g'],
-  ['polar express','🚂','g'],['yeti','🦍','g','grayscale(1) brightness(1.7)'],['ice castle','🏰','g','hue-rotate(180deg) brightness(1.2)'],['ice queen','👸','g'],['igloo','🛖','g','grayscale(1) brightness(1.6)'],
-  ['tent','⛺','g'],['campfire','🔥','g'],['skis','🎿','g'],['snowshoes','🥾','g'],['ice skates','⛸️','g'],
-  ['explorer','🧭','g'],['compass','🧭','g','hue-rotate(180deg)'],['map','🗺️','g'],['flag','🚩','g'],['polar bear','🐻‍❄️','g'],
-  ['arctic fox','🦊','g','grayscale(1) brightness(1.5)'],['arctic wolf','🐺','g','grayscale(1) brightness(1.4)'],['caribou','🦌','g','sepia(.6)'],['musk ox','🐂','g','brightness(.5)'],['arctic hare','🐇','g','grayscale(1) brightness(1.5)'],
-  ['lemming','🐹','g'],['ermine','🦦','g','grayscale(1) brightness(1.6)'],['moose','🫎','g'],['husky','🐕','g','grayscale(.8)'],['sled dog','🐕‍🦺','g'],
-  ['wolverine','🦡','g'],['sled','🛷','g','hue-rotate(200deg)'],['lichen','🌱','g','hue-rotate(60deg)'],['toy soldier','💂','g'],['chimney','🧱','g'],
-  ['iceberg','🧊','w'],['ice floe','🧊','w','brightness(1.2)'],['glacier','🏔️','w'],['icicle','🧊','w','hue-rotate(40deg)'],['walrus','🦭','w','sepia(1)'],
-  ['seal','🦭','w'],['harp seal','🦭','w','grayscale(1) brightness(1.6)'],['narwhal','🐋','w','grayscale(.6)'],['beluga','🐳','w','grayscale(1) brightness(1.5)'],['orca','🐋','w','grayscale(1) contrast(1.8)'],
-  ['bowhead','🐋','w','brightness(.5)'],['arctic char','🐟','w','hue-rotate(330deg)'],['arctic cod','🐟','w','hue-rotate(100deg)'],['krill','🦐','w','hue-rotate(300deg)'],['kayak','🛶','w'],
-  ['icebreaker','🚢','w'],['ice fishing','🎣','w'],['snow crab','🦀','w','grayscale(.3)'],['eider','🦆','w'],['loon','🦆','w','brightness(.4)']
+  ['candle','🕯️','g'],['lantern','🏮','g'],['ribbon','🎀','g'],['carol','🎶','g'],['yeti','🦍','g','grayscale(1) brightness(1.7)'],
+  ['ice queen','👸','g'],['igloo','🛖','g','grayscale(1) brightness(1.6)'],['tent','⛺','g'],['campfire','🔥','g'],['skis','🎿','g'],
+  ['explorer','🧭','g'],['compass','🧭','g','hue-rotate(180deg)'],['map','🗺️','g'],['flag','🚩','g'],['caribou','🦌','g','sepia(.6)'],
+  ['moose','🫎','g'],['husky','🐕','g','grayscale(.8)'],['sled dog','🐕‍🦺','g'],['sled','🛷','g','hue-rotate(200deg)'],['chimney','🧱','g'],
+  ['candy','🍬','g'],['cookie','🍪','g'],['teddy','🧸','g'],['tree','🎄','g'],['pole','💈','g'],
+  ['globe','🔮','g','hue-rotate(160deg)'],['train','🚂','g'],['castle','🏰','g','hue-rotate(180deg) brightness(1.2)'],['skates','⛸️','g'],['bear','🐻‍❄️','g'],
+  ['fox','🦊','g','grayscale(1) brightness(1.5)'],['wolf','🐺','g','grayscale(1) brightness(1.4)'],['hare','🐇','g','grayscale(1) brightness(1.5)'],['soldier','💂','g'],['snowball','⚪','g'],
+  ['hat','🧢','g'],['gloves','🧤','g','hue-rotate(200deg)'],['cold','🥶','g'],['winter','☃️','g'],['carrot','🥕','g'],
+  ['socks','🧦','g','hue-rotate(120deg)'],
+  // on the ice and in the water
+  ['iceberg','🧊','w'],['glacier','🏔️','w'],['icicle','🧊','w','hue-rotate(40deg)'],['walrus','🦭','w','sepia(1)'],['seal','🦭','w'],
+  ['harp seal','🦭','w','grayscale(1) brightness(1.6)'],['narwhal','🐋','w','grayscale(.6)'],['beluga','🐳','w','grayscale(1) brightness(1.5)'],['orca','🐋','w','grayscale(1) contrast(1.8)'],['kayak','🛶','w'],
+  ['snow crab','🦀','w','grayscale(.3)'],['fish','🐟','w','hue-rotate(330deg)'],['ship','🚢','w'],['fishing','🎣','w'],['ice','🧊','w'],
+  ['puffin','🐧','w','hue-rotate(160deg) saturate(1.5)'],['seal pup','🦭','w','grayscale(1) brightness(1.7)'],['whale','🐋','w'],['otter','🦦','w'],['canoe','🛶','w','hue-rotate(160deg)']
 ];
-// the 50 largest countries by area: [name to type, map code, latitude, longitude]
+// the 80 largest countries by GDP (IMF 2025; Hong Kong and Puerto Rico left out as territories): [name to type, map code, latitude, longitude]
 const COUNTRIES = [
-  ['russia','RU',60,95],['canada','CA',57,-100],['china','CN',35,104],['united states','US',39,-98],['brazil','BR',-10,-52],
-  ['australia','AU',-25,134],['india','IN',22,79],['argentina','AR',-35,-65],['kazakhstan','KZ',48,67],['algeria','DZ',28,2],
-  ['dr congo','CD',-3,23],['saudi arabia','SA',24,45],['mexico','MX',23,-102],['indonesia','ID',-2,118],['sudan','SD',15,30],
-  ['libya','LY',27,17],['iran','IR',32,54],['mongolia','MN',47,104],['peru','PE',-9,-75],['chad','TD',15,19],
-  ['niger','NE',17,9],['angola','AO',-12,18],['mali','ML',17,-4],['south africa','ZA',-29,25],['colombia','CO',4,-73],
-  ['ethiopia','ET',9,40],['bolivia','BO',-17,-64],['mauritania','MR',20,-10],['egypt','EG',26,30],['tanzania','TZ',-6,35],
-  ['nigeria','NG',9,8],['venezuela','VE',7,-66],['pakistan','PK',30,70],['namibia','NA',-22,17],['mozambique','MZ',-18,35],
-  ['turkey','TR',39,35],['chile','CL',-30,-71],['zambia','ZM',-14,27],['myanmar','MM',21,96],['afghanistan','AF',34,66],
-  ['south sudan','SS',7,30],['france','FR',46,2],['somalia','SO',6,46],['central african republic','CF',7,21],['ukraine','UA',49,32],
-  ['madagascar','MG',-19,47],['botswana','BW',-22,24],['kenya','KE',0.5,38],['yemen','YE',15.5,48],['thailand','TH',15,101]
+  ['united states','US',39,-98],['china','CN',35,104],['germany','DE',51,10],['japan','JP',36,138],['united kingdom','GB',54,-2],
+  ['india','IN',22,79],['france','FR',46,2],['russia','RU',60,95],['italy','IT',42.8,12.5],['canada','CA',57,-100],
+  ['brazil','BR',-10,-52],['spain','ES',40,-3.7],['south korea','KR',36.5,127.8],['australia','AU',-25,134],['mexico','MX',23,-102],
+  ['turkey','TR',39,35],['indonesia','ID',-2,118],['netherlands','NL',52.2,5.3],['saudi arabia','SA',24,45],['switzerland','CH',46.8,8.2],
+  ['poland','PL',52,19],['taiwan','TW',23.7,121],['belgium','BE',50.6,4.6],['argentina','AR',-35,-65],['ireland','IE',53.2,-8],
+  ['sweden','SE',62,15],['israel','IL',31.4,35],['united arab emirates','AE',24,54],['singapore','SG',1.35,103.8],['austria','AT',47.6,14.5],
+  ['thailand','TH',15,101],['norway','NO',61,9],['vietnam','VN',16,107.8],['philippines','PH',12.5,122],['malaysia','MY',4,102],
+  ['denmark','DK',56,10],['bangladesh','BD',23.7,90.3],['colombia','CO',4,-73],['romania','RO',45.9,25],['south africa','ZA',-29,25],
+  ['pakistan','PK',30,70],['czechia','CZ',49.8,15.5],['iran','IR',32,54],['egypt','EG',26,30],['chile','CL',-30,-71],
+  ['portugal','PT',39.6,-8],['peru','PE',-9,-75],['finland','FI',64,26],['kazakhstan','KZ',48,67],['nigeria','NG',9,8],
+  ['algeria','DZ',28,2],['greece','GR',39,22],['iraq','IQ',33,44],['new zealand','NZ',-41,174],['hungary','HU',47.2,19.5],
+  ['qatar','QA',25.3,51.2],['ukraine','UA',49,32],['cuba','CU',21.5,-79],['morocco','MA',32,-6],['kuwait','KW',29.3,47.6],
+  ['slovakia','SK',48.7,19.7],['uzbekistan','UZ',41.4,64.6],['angola','AO',-12,18],['kenya','KE',0.5,38],['bulgaria','BG',42.7,25.5],
+  ['ecuador','EC',-1.5,-78],['dominican republic','DO',18.8,-70.2],['ethiopia','ET',9,40],['guatemala','GT',15.6,-90.3],['ghana','GH',7.9,-1],
+  ['oman','OM',21,57],['sri lanka','LK',7.8,80.7],['croatia','HR',45.2,15.5],['costa rica','CR',9.9,-84],['venezuela','VE',7,-66],
+  ['luxembourg','LU',49.8,6.1],['serbia','RS',44,21],['ivory coast','CI',7.5,-5.5],['belarus','BY',53.7,28],['lithuania','LT',55.3,23.9]
 ];
 // 50 states: [name, map code, latitude, longitude]
 const STATES = [
@@ -820,7 +908,7 @@ const SPEED_NAMES = {superslow: 'Super slow', slow: 'Slow', medium: 'Medium', fa
 const PASS_RATE = .8, PASS_MIN = 8; // catch at least 8 of every 10 that appear, and at least 8 in all
 const ROWS = ['qwertyuiop','asdfghjkl','zxcvbnm'];
 const GAME_SECONDS = 120;
-const DESC = {finger: 'For beginners: type one letter at a time with the right finger. The colors show which finger presses which key. Finish a level to unlock the next one.', balloon: 'Type the letter or word on a balloon before it floats away.', jungle: "Type each animal's name before it leaves the jungle. No animal repeats until you have seen them all.", sea: 'Type the name of each sea creature or plant before it drifts away. No word repeats until you have seen them all. Some names have two words, so use the space bar!', arctic: 'Type each Arctic word before it slides away. Watch for Santa, polar bears and the northern lights!', world: 'A country name pops up in the right spot on the map. Type it before its timer runs out. Countries you find turn green!', usa: 'A state or city name pops up in the right spot on the US map. Type it before its timer runs out. Pick states or cities.'};
+const DESC = {finger: 'For beginners: type one letter at a time with the right finger. The colors show which finger presses which key. Finish a level to unlock the next one.', balloon: 'Type the letter or word on a balloon before it floats away.', jungle: "Type each animal's name before it leaves the jungle. No animal repeats until you have seen them all.", sea: 'Type the name of each sea creature or plant before it drifts away. No word repeats until you have seen them all. Some names have two words, so use the space bar!', arctic: 'Type each Arctic word before it slides away. Watch for Santa, polar bears and the northern lights! No word repeats until you have seen them all.', world: 'A country name pops up in the right spot on the map. Type it before its timer runs out. Countries you find turn green!', usa: 'A state or city name pops up in the right spot on the US map. Type it before its timer runs out. Pick states or cities.'};
 
 let game = 'balloon', mode = 'home', speedKey = 'superslow', usMode = 'states';
 let S = null, raf = 0, last = 0, audio = null, nextId = 0;
@@ -890,7 +978,7 @@ $('removeBtn').addEventListener('click', () => {
   const rb = $('removeBtn');
   if (!removeArmed){ removeArmed = true; rb.classList.add('sure'); rb.textContent = `Tap again to remove ${player} and their scores`; return; }
   ['home','all','words','long','jungle','sea','arctic','world','usa-states','usa-cities','usa-both'].forEach(m => { try { localStorage.removeItem('bpt-best-' + player + '-' + m); } catch(e){} });
-  try { localStorage.removeItem(fKey()); localStorage.removeItem('bpt-boss-' + player); localStorage.removeItem('bpt-fboss-' + player); localStorage.removeItem('bpt-usboss-' + player); localStorage.removeItem('bpt-eboss-' + player); localStorage.removeItem('bpt-oboss-' + player); } catch(e){}
+  try { localStorage.removeItem(fKey()); localStorage.removeItem('bpt-boss-' + player); localStorage.removeItem('bpt-fboss-' + player); localStorage.removeItem('bpt-usboss-' + player); localStorage.removeItem('bpt-eboss-' + player); localStorage.removeItem('bpt-oboss-' + player); localStorage.removeItem('bpt-pboss-' + player); } catch(e){}
   ['home','all','words','long','jungle','sea','arctic','world','usa-states','usa-cities','usa-both'].forEach(m => { try { localStorage.removeItem('bpt-lv-' + player + '-' + m); } catch(e){} });
   players = players.filter(n => n !== player); player = players[0] || null; renderPlayers();
 });
@@ -988,7 +1076,16 @@ function buildMap(M, d){
     svg.appendChild(el); M.paths[code] = el;
   }
   svg.appendChild(M.dots);
-  M.data = d; finishMap(M, svg, '');
+  M.data = d;
+  // a few small countries (like Singapore) have no outline in the map file: show them as a dot at their real spot
+  for (const [, code, lat, lon] of M.places()){
+    if (M.paths[code]) continue;
+    const p = projectLatLon(M, lat, lon); if (!p) continue;
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', 6); c.setAttribute('class', 'land');
+    svg.insertBefore(c, M.dots); M.paths[code] = c;
+  }
+  finishMap(M, svg, '');
 }
 function finishMap(M, svg, note){
   const sc = $(M.scene); sc.prepend(svg); M.svg = svg;
@@ -1057,6 +1154,8 @@ function projectLatLon(M, lat, lon){
     const f1 = 29.5 * rd, f2 = 45.5 * rd, n = (Math.sin(f1) + Math.sin(f2)) / 2, C = Math.cos(f1) ** 2 + 2 * n * Math.sin(f1);
     const th = n * (lon - c) * rd, ro = Math.sqrt(C - 2 * n * Math.sin(lat * rd)) / n, ro0 = Math.sqrt(C) / n;
     p = {x: ro * Math.sin(th) * R, y: -(ro0 - ro * Math.cos(th)) * R};
+  } else if (d.projection.type === 'mill'){
+    p = {x: R * (lon - c) * rd, y: -R * Math.log(Math.tan((45 + .4 * lat) * rd)) / .8};
   } else return null;
   for (const ins of d.insets){
     const [a, b] = ins.bbox;
@@ -1114,7 +1213,7 @@ function progressText(g){
   if (g === 'finger'){ const done = Object.values(fStars()).filter(n => n >= 1).length; return `⭐ ${done}/${FLEVELS.length}` + (load('bpt-fboss-' + player, false) ? ' 👑' : ''); }
   const kinds = KINDS[g] || [g];
   const done = kinds.reduce((t, k) => t + (+load('bpt-lv-' + player + '-' + k, -1) + 1), 0);
-  return `⭐ ${done}/${kinds.length * SPEED_ORDER.length}` + ((g === 'balloon' && load('bpt-boss-' + player, false)) || (g === 'usa' && load('bpt-usboss-' + player, false)) || (g === 'jungle' && load('bpt-eboss-' + player, false)) || (g === 'sea' && load('bpt-oboss-' + player, false)) ? ' 👑' : '');
+  return `⭐ ${done}/${kinds.length * SPEED_ORDER.length}` + ((g === 'balloon' && load('bpt-boss-' + player, false)) || (g === 'usa' && load('bpt-usboss-' + player, false)) || (g === 'jungle' && load('bpt-eboss-' + player, false)) || (g === 'sea' && load('bpt-oboss-' + player, false)) || (g === 'arctic' && load('bpt-pboss-' + player, false)) ? ' 👑' : '');
 }
 // two layouts: tall for phones, wide for bigger screens; numbers are spots on the drawing
 const LAYOUTS = {
@@ -1212,15 +1311,17 @@ function start(){
   const usb = usBossNext && game === 'usa'; usBossNext = false;
   const ebs = eBossNext && game === 'jungle'; eBossNext = false;
   const obs = oBossNext && game === 'sea'; oBossNext = false;
-  S = {oboss: obs ? buildOBoss() : null, eboss: ebs ? buildEBoss() : null, usboss: usb ? {order: shuffled(STATES), i: 0, wait: 1.5} : null, boss: boss ? buildBoss() : null, items: [], used: new Set(), score: 0, streak: 0, timeLeft: GAME_SECONDS, missed: 0, spawnIn: .3, pops: 0, running: true, paused: false, lock: null};
+  const pbs = pBossNext && game === 'arctic'; pBossNext = false;
+  S = {pboss: pbs ? buildPBoss() : null, oboss: obs ? buildOBoss() : null, eboss: ebs ? buildEBoss() : null, usboss: usb ? {order: shuffled(STATES), i: 0, wait: 1.5} : null, boss: boss ? buildBoss() : null, items: [], used: new Set(), score: 0, streak: 0, timeLeft: GAME_SECONDS, missed: 0, spawnIn: .3, pops: 0, running: true, paused: false, lock: null};
   go('play'); $('over').hidden = true;
   $('who').textContent = player; $('who').hidden = false;
   $('pauseBtn').textContent = 'Pause'; $('pauseBtn').hidden = false; $('quitBtn').hidden = false;
   document.body.classList.add('playing');
   $('usbBar').hidden = !S.usboss; if (S.usboss) usBossBar();
+  $('pboss').hidden = !S.pboss; if (S.pboss){ pbResetScene(); pSay(''); setTimeout(() => speak('Ho ho ho!'), 300); pbBar(); }
   $('oboss').hidden = !S.oboss; if (S.oboss){ octoMood('calm'); oSay('Bloop bloop! Ready?'); obBar(); }
   $('eboss').hidden = !S.eboss; if (S.eboss){ eSay('Here they come!'); eBar(); $('elephant').classList.remove('trumpet', 'stomp'); stage.classList.remove('quake'); }
-  $('timer').hidden = game === 'finger' || !!S.boss || !!S.usboss || !!S.eboss || !!S.oboss; $('pauseBtn').hidden = game === 'finger';
+  $('timer').hidden = game === 'finger' || !!S.boss || !!S.usboss || !!S.eboss || !!S.oboss || !!S.pboss; $('pauseBtn').hidden = game === 'finger';
   $('boss').hidden = !S.boss; if (S.boss){ $('monster').style.left = $('bossSay').style.left = ''; bossMood('calm', 'Ready? Here I come!'); bossHp(); }
   updateStats(); focusTyper();
   cancelAnimationFrame(raf);
@@ -1460,7 +1561,7 @@ function fingerDone(){
   $('over').hidden = false; endPlay();
 }
 function clearThings(){
-  stage.querySelectorAll('.balloon,.animal,.pin,.burst,.note,.round-banner,.bigwave').forEach(n => n.remove());
+  stage.querySelectorAll('.balloon,.animal,.pin,.burst,.note,.round-banner,.bigwave,.gift,.snowball').forEach(n => n.remove());
   for (const k in MAPS){ Object.values(MAPS[k].paths).forEach(p => p.classList.remove('active', 'found', 'hint', 'missed')); if (MAPS[k].dots) MAPS[k].dots.innerHTML = ''; }
   kb.querySelectorAll('.hot').forEach(k => k.classList.remove('hot'));
 }
@@ -1879,8 +1980,165 @@ function oBossDone(){
   $('nextBtn').hidden = true; $('over').hidden = false; endPlay();
 }
 
+/* ---------- arctic boss: big bad polar bear ---------- */
+// Santa drops word presents; every word typed throws a snowball at the bear's iceberg.
+// Finish a wave and one iceberg breaks; after the third, the bear falls into the sea.
+let pBossNext = false;
+const PB_LIVES = 3, FALL = {superslow: 16, slow: 12, medium: 9, fast: 6.5, super: 4.5};
+// each wave: presents one by one (sometimes two), then a present storm with several at once
+const PB_WAVES = [
+  {n: 12, gap: 3, speeds: ['superslow', 'slow'], two: 0, burst: 4, burstSpeed: 'slow', say: 'GRRR! Go away!'},
+  {n: 12, gap: 2.6, speeds: ['slow', 'medium'], two: .25, burst: 5, burstSpeed: 'medium', say: 'ROARRR! You broke my iceberg!'},
+  {n: 12, gap: 2.2, speeds: ['medium', 'fast'], two: .4, burst: 5, burstSpeed: 'fast', say: 'GRRRAAAH! Not my last one!'}
+];
+const PB_TOTAL = PB_WAVES.reduce((t, w) => t + w.n + w.burst, 0); // 50
+function pBossUnlocked(){ return isDad() || +load('bpt-lv-' + player + '-arctic', -1) >= SPEED_ORDER.length - 1; }
+function renderPBossBox(){
+  const box = $('pBossBox'); box.hidden = game !== 'arctic'; if (box.hidden) return;
+  const done = +load('bpt-lv-' + player + '-arctic', -1) + 1, beaten = load('bpt-pboss-' + player, false);
+  $('pBossBtn').disabled = !pBossUnlocked();
+  $('pBossInfo').textContent = !pBossUnlocked() ? `Locked. Pass all 5 Arctic levels to unlock (${done}/5 done).`
+    : (beaten ? 'Beaten 👑 Play again any time! ' : '') + 'Type Santa\'s presents to break 3 icebergs and drop the bear in the sea. You can miss 3.';
+}
+function pSay(text, shout){ const b = $('pSay'); b.textContent = text || ''; b.classList.toggle('shout', !!shout); }
+function noise(dur, f0, f1, vol, type){
+  if (!audio) return;
+  try { const t = audio.currentTime, n = Math.floor(audio.sampleRate * dur), buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const src = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain();
+    src.buffer = buf; f.type = type || 'bandpass'; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    src.connect(f).connect(g).connect(audio.destination); src.start(t); src.stop(t + dur); } catch(e){}
+}
+function roarSound(){
+  if (!audio) return;
+  try { const t = audio.currentTime, o = audio.createOscillator(), lfo = audio.createOscillator(), lg = audio.createGain(), f = audio.createBiquadFilter(), g = audio.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(90, t); o.frequency.linearRampToValueAtTime(140, t + .3); o.frequency.linearRampToValueAtTime(60, t + 1.3);
+    lfo.frequency.value = 30; lg.gain.value = 25; lfo.connect(lg).connect(o.frequency);
+    f.type = 'lowpass'; f.frequency.value = 900;
+    g.gain.setValueAtTime(.001, t); g.gain.exponentialRampToValueAtTime(.45, t + .1); g.gain.exponentialRampToValueAtTime(.001, t + 1.4);
+    o.connect(f).connect(g).connect(audio.destination); [o, lfo].forEach(x => { x.start(t); x.stop(t + 1.45); }); } catch(e){}
+  noise(1.2, 200, 120, .15, 'lowpass');
+}
+function bearFace(cls, ms){ const b = $('pbear'); b.classList.remove('roaring', 'wobble'); void b.getBoundingClientRect(); b.classList.add(cls); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove(cls), ms); }
+function buildPBoss(){ return {wi: 0, k: 0, caught: 0, wait: 2.2, pool: shuffled(ARCTIC), sx: 80, sdir: 1, state: 'intro', broken: 0}; }
+function pbResetScene(){
+  $('splash').hidden = true; const bw = $('bearWrap'); bw.classList.remove('fall'); bw.style.transition = 'none'; bw.style.transform = ''; bw.style.opacity = ''; void bw.offsetWidth; bw.style.transition = '';
+  $('pbear').classList.remove('roaring', 'wobble', 'falling');
+  $('bergs').querySelectorAll('.berg').forEach(b => b.classList.remove('broken', 'k1', 'k2', 'k3', 'shake'));
+}
+function pbGift(speed, atX){
+  const P = S.pboss, W = stage.clientWidth;
+  let i = P.pool.findIndex(a => !S.items.some(x => x.text[0] === a[0][0])); if (i < 0) i = 0;
+  const [name] = P.pool.splice(i, 1)[0];
+  const el = document.createElement('div'); el.className = 'gift';
+  el.innerHTML = '<div class="tag"></div><div class="sprite">🎁</div>';
+  const x = atX != null ? atX : Math.min(Math.max(P.sx + 40 + (Math.random() * 60 - 30), 70), W * .62);
+  const g = {id: nextId++, text: name, typed: 0, x, y: 70, prog: 0, el, secs: FALL[speed], gift: true};
+  stage.appendChild(el); S.items.push(g); renderText(g); pbPlace(g);
+  beep(1320, .08); setTimeout(() => beep(1760, .08), 90);
+}
+function pbPlace(g){ const t = `translate(${g.x}px,${g.y}px)`; g.el.style.setProperty('--t', t); g.el.style.transform = t; }
+function pbBar(){
+  const P = S.pboss, done = S.pops + S.missed;
+  $('pbHp').style.width = Math.max(0, (3 - P.broken) / 3 * 100) + '%';
+  $('pbWave').textContent = `Wave ${Math.min(P.wi + 1, 3)} / 3`;
+  $('pbLeft').textContent = `${PB_TOTAL - done} presents left`;
+  if (P.state === 'drop' && P.k >= PB_WAVES[Math.min(P.wi, 2)].n) $('pbWave').textContent += ' · storm!';
+  const lv = Math.max(0, PB_LIVES - S.missed);
+  $('pbLives').textContent = '♥'.repeat(lv) + '♡'.repeat(PB_LIVES - lv);
+}
+function pbCrack(){
+  // Santa throws a snowball from his sleigh down at the iceberg for this wave
+  const P = S.pboss, berg = $('bergs').querySelector(`.b${Math.min(P.wi, 2) + 1}`);
+  const sr = stage.getBoundingClientRect(), br = berg.getBoundingClientRect(), sc = $('santa').querySelector('.sc').getBoundingClientRect();
+  const sb = document.createElement('div'); sb.className = 'snowball';
+  sb.style.left = (sc.left - sr.left + sc.width / 2 - 13) + 'px'; sb.style.top = (sc.top - sr.top + 10) + 'px'; stage.appendChild(sb);
+  requestAnimationFrame(() => { sb.style.left = (br.left - sr.left + br.width / 2 - 13) + 'px'; sb.style.top = (br.top - sr.top + 20) + 'px'; });
+  setTimeout(() => {
+    sb.remove(); noise(.25, 3000, 1200, .25);
+    const W = PB_WAVES[Math.min(P.wi, 2)], lvl = Math.min(3, Math.ceil(P.caught / (W.n + W.burst) * 3));
+    berg.classList.remove('k1', 'k2', 'k3'); if (lvl) berg.classList.add('k' + lvl);
+    berg.classList.remove('shake'); void berg.getBoundingClientRect(); berg.classList.add('shake');
+  }, 570);
+}
+function pbBreak(){
+  const P = S.pboss, berg = $('bergs').querySelector(`.b${P.broken + 1}`);
+  berg.classList.add('k3', 'broken'); noise(1, 1500, 200, .4); P.broken++;
+  bearFace('wobble', 1800); pbBar();
+  // the bear slides toward the icebergs that are left
+  const drop = P.broken * 18, shift = P.broken * 22;
+  $('bearWrap').style.transform = `translateX(calc(50% + ${shift}px)) translateY(${drop}px) rotate(${P.broken * -4}deg)`;
+}
+function pBossTick(dt){
+  const P = S.pboss, W = stage.clientWidth, H = stage.clientHeight;
+  // Santa flies back and forth across the sky
+  P.sx += P.sdir * 120 * dt;
+  const right = W * .6;
+  if (P.sx > right){ P.sx = right; P.sdir = -1; } else if (P.sx < 10){ P.sx = 10; P.sdir = 1; }
+  const sa = $('santa'); sa.style.transform = `translateX(${P.sx}px)`; sa.classList.toggle('flip', P.sdir > 0);
+  // presents fall toward the sea
+  for (const g of [...S.items]){
+    g.y += (H - 60) / g.secs * dt; g.prog = g.y / (H - 40); pbPlace(g);
+    if (g.prog >= 1) escape(g);
+  }
+  if (!S.running) return;
+  P.wait -= dt;
+  if (P.state === 'intro'){ if (P.wait <= 0){ P.state = 'drop'; pSay(PB_WAVES[0].say, true); roarSound(); bearFace('roaring', 1500); P.wait = 1.6; } return; }
+  if (P.state === 'break'){ if (P.wait > 0) return;
+    if (P.broken >= 3){ P.state = 'done'; return pbFall(); }
+    P.state = 'drop'; P.k = 0; P.caught = 0; pSay(PB_WAVES[P.wi].say, true); roarSound(); bearFace('roaring', 1500); P.wait = 1.8; pbBar(); return; }
+  if (P.state !== 'drop') return;
+  const Wv = PB_WAVES[P.wi];
+  if (P.k >= Wv.n && !P.stormed){
+    if (S.items.length || P.wait > 0) return;
+    // end of the wave: a present storm drops several at once, each starting with a different letter
+    P.stormed = true; pSay('PRESENT STORM!', true); speak('Present storm!'); roarSound(); bearFace('roaring', 1500);
+    const W = stage.clientWidth, lo = 70, hi = W * .62;
+    for (let i = 0; i < Wv.burst; i++) pbGift(Wv.burstSpeed, lo + (i + .5) / Wv.burst * (hi - lo));
+    pbBar(); return;
+  }
+  if (P.stormed){
+    if (S.items.length) return;
+    // wave finished: break an iceberg
+    P.stormed = false;
+    pbBreak(); P.wi++; P.state = 'break'; P.wait = 2.6; pSay(P.broken >= 3 ? 'Whoa... whoa... WHOA!' : 'Whoa! My iceberg!');
+    return;
+  }
+  if (P.wait > 0) return;
+  if (P.k === 0) pSay('');
+  const sp = () => Wv.speeds[Math.random() * Wv.speeds.length | 0];
+  pbGift(sp()); P.k++;
+  if (P.k < Wv.n && Math.random() < Wv.two){ pbGift(sp()); P.k++; }
+  P.wait = Wv.gap; pbBar();
+}
+function pbFall(){
+  const bw = $('bearWrap'); $('pbear').classList.add('falling');
+  pSay('NOOOOO!', true);
+  // tumble down into the sea and sink out of sight
+  bw.style.transition = 'transform 1.4s cubic-bezier(.5,-.3,.9,.6), opacity .9s ease-in .7s';
+  bw.style.transform = `translateX(calc(50% + 70px)) translateY(${Math.round(stage.clientHeight * .55)}px) rotate(-70deg)`;
+  bw.style.opacity = '0';
+  setTimeout(() => { $('splash').hidden = false; noise(1.4, 900, 150, .5, 'lowpass'); }, 1100);
+  setTimeout(() => pBossDone(true), 2600);
+}
+function pBossDone(won){
+  S.running = false; cancelAnimationFrame(raf);
+  const win = !!won && S.missed <= PB_LIVES;
+  if (!win){ for (const g of S.items) g.el.remove(); S.items = []; }
+  if (win) save('bpt-pboss-' + player, true);
+  const best = getBest(), isBest = S.score > best; if (isBest) setBest(S.score);
+  if (!win){ pSay('HA! The bear wins!', true); roarSound(); }
+  beep(win ? 780 : 300, .5);
+  $('overTitle').textContent = win ? `Splash! You beat the Big Bad Polar Bear, ${player}! 👑` : 'Game over! The polar bear wins this time.';
+  $('overText').textContent = win
+    ? `You typed ${S.pops} of ${PB_TOTAL} presents, broke all 3 icebergs and scored ${S.score}.` + (isBest ? ' That is a new best!' : '')
+    : `${S.missed} presents fell in the sea. You can miss 3, but the 4th one ends the battle. You typed ${S.pops}.`;
+  $('nextBtn').hidden = true; $('over').hidden = false; endPlay();
+}
+
 function renderBossBox(){
-  renderSongBox(); renderUsBossBox(); renderEBossBox(); renderOBossBox();
+  renderSongBox(); renderUsBossBox(); renderEBossBox(); renderOBossBox(); renderPBossBox();
   const box = $('bossBox'); box.hidden = game !== 'balloon'; if (box.hidden) return;
   const done = KINDS.balloon.reduce((t, k) => t + (+load('bpt-lv-' + player + '-' + k, -1) + 1), 0), open = bossUnlocked(), beaten = load('bpt-boss-' + player, false);
   $('bossBtn').disabled = !open;
@@ -1910,7 +2168,7 @@ function spawnAnimal(){
   for (const k of free){ r -= lanes[k].w; if (r <= 0){ lane = k; break; } }
   // skip anything that starts with the same letter as one already on screen, so the first key is never ambiguous
   // Sea World and Jungle rule: a word never shows up twice in the same game
-  const fresh = () => T.list.filter(a => a[2] === lane && !((game === 'sea' || game === 'jungle') && S.used.has(a[0])) && !S.items.some(x => x.text === a[0] || x.text[0] === a[0][0]));
+  const fresh = () => T.list.filter(a => a[2] === lane && !((game === 'sea' || game === 'jungle' || game === 'arctic') && S.used.has(a[0])) && !S.items.some(x => x.text === a[0] || x.text[0] === a[0][0]));
   let pool = fresh();
   // every word in this lane has been shown: only then may they come around again
   if (!pool.length && !T.list.some(a => a[2] === lane && !S.used.has(a[0]))){ T.list.forEach(a => { if (a[2] === lane) S.used.delete(a[0]); }); pool = fresh(); }
@@ -1967,7 +2225,7 @@ function placeAnimal(a){
 function renderText(b){
   const rest = b.text.slice(b.typed);
   const html = `<span class="done">${b.text.slice(0, b.typed)}</span>` + (b.mask ? `<span class="mask">${rest.replace(/[a-z]/g, '_')}</span>` : rest);
-  if (b.el.classList.contains('animal') || b.el.classList.contains('pin')) b.el.firstChild.innerHTML = html;
+  if (b.el.classList.contains('animal') || b.el.classList.contains('pin') || b.el.classList.contains('gift')) b.el.firstChild.innerHTML = html;
   else b.el.innerHTML = isWords() ? `<span>${html}</span>` : b.text.toUpperCase();
   b.el.classList.toggle('locked', !!S && S.lock === b);
 }
@@ -1975,7 +2233,7 @@ function renderText(b){
 function tick(now){
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   if (S.running && !S.paused){
-    if (!S.boss && !S.usboss && !S.eboss && !S.oboss){ S.timeLeft -= dt; updateTime(); if (S.timeLeft <= 0){ gameOver(); return; } }
+    if (!S.boss && !S.usboss && !S.eboss && !S.oboss && !S.pboss){ S.timeLeft -= dt; updateTime(); if (S.timeLeft <= 0){ gameOver(); return; } }
     const boost = 1 + Math.min(.35, S.pops * .008);
     S.spawnIn -= dt;
     if (S.usboss){ usBossTick(dt); if (!S.running) return; }
@@ -1988,9 +2246,10 @@ function tick(now){
     } else if (game !== 'balloon'){
       if (S.eboss){ eBossTick(dt); if (!S.running) return; }
       else if (S.oboss){ oBossTick(dt); if (!S.running) return; }
+      else if (S.pboss){ pBossTick(dt); if (!S.running) return; }
       else if (S.spawnIn <= 0 && S.items.length < 3){ spawnAnimal(); S.spawnIn = Math.max(1.2, 2.6 - S.pops * .02) * SPAWN[speedKey]; }
       const W = stage.clientWidth, span = W + 140;
-      for (const a of [...S.items]){
+      for (const a of (S.pboss ? [] : [...S.items])){
         const secs = a.secs || CROSS[speedKey] * (1 + Math.max(0, a.text.length - 4) * .08);
         a.x += a.dir * span / secs * (S.eboss || S.oboss ? 1 : boost) * dt;
         a.prog = a.dir > 0 ? (a.x + 70) / span : (W + 70 - a.x) / span;
@@ -2021,6 +2280,7 @@ function escape(b){
   remove(b); b.el.remove();
   S.missed++; S.streak = 0; beep(180, .3, 'sine'); updateStats();
   if (S.usboss) usBossMiss(b);
+  if (S.pboss){ pbBar(); const h = $('pbLives'); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit'); noise(.5, 600, 150, .3, 'lowpass'); if (S.missed > PB_LIVES) pBossDone(false); }
   if (S.oboss){ obBar(); const h = $('obLives'); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit'); octoFace('shout', 500); if (S.missed > OB_LIVES) oBossDone(); }
   if (S.eboss){ eBar(); const h = $('ebLives'); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit'); if (S.missed > EB_LIVES) eBossDone(); }
   if (S.boss){
@@ -2050,6 +2310,7 @@ function pop(b){
   if (S.usboss){ S.usboss.wait = .6; usBossBar(); }
   if (S.eboss) eBar();
   if (S.oboss){ obBar(); octoFace('ouch', 450); }
+  if (S.pboss){ S.pboss.caught++; pbBar(); pbCrack(); }
 }
 
 function oops(){
@@ -2163,7 +2424,8 @@ typer.addEventListener('focus', () => setTimeout(fitStage, 300));
 typer.addEventListener('blur', () => setTimeout(fitStage, 100));
 
 $('startBtn').addEventListener('click', start);
-$('againBtn').addEventListener('click', () => { if (S && S.boss) bossNext = true; if (S && S.song) songNext = true; if (S && S.usboss) usBossNext = true; if (S && S.eboss) eBossNext = true; if (S && S.oboss) oBossNext = true; start(); });
+$('againBtn').addEventListener('click', () => { if (S && S.boss) bossNext = true; if (S && S.song) songNext = true; if (S && S.usboss) usBossNext = true; if (S && S.eboss) eBossNext = true; if (S && S.oboss) oBossNext = true; if (S && S.pboss) pBossNext = true; start(); });
+$('pBossBtn').addEventListener('click', () => { if (!pBossUnlocked()) return; pBossNext = true; start(); });
 $('oBossBtn').addEventListener('click', () => { if (!oBossUnlocked()) return; oBossNext = true; start(); });
 $('eBossBtn').addEventListener('click', () => { if (!eBossUnlocked()) return; eBossNext = true; start(); });
 $('usBossBtn').addEventListener('click', () => { if (!usBossUnlocked()) return; usBossNext = true; start(); });
