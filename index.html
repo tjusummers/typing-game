@@ -622,7 +622,7 @@ const ANIMALS = [
   // flying in the sky
   ['owl','🦉','s'],['eagle','🦅','s'],['parrot','🦜','s'],['bat','🦇','s'],['bee','🐝','s'],
   ['dove','🕊️','s'],['fly','🪰','s'],['bird','🐦','s'],['goose','🪿','s'],['hawk','🦅','s','sepia(.8) brightness(.8)'],
-  ['crow','🐦','s','brightness(.2)'],['robin','🐦','s','hue-rotate(160deg) saturate(2)'],['moth','🦋','s','grayscale(.8) sepia(.5)'],['wasp','🐝','s','hue-rotate(-20deg) saturate(1.6) brightness(.8)'],['gnat','🦟','s'],
+  ['crow','🐦','s','brightness(.2)'],['robin','🐦','s','hue-rotate(160deg) saturate(2)'],['moth','🦋','s','grayscale(.8) sepia(.5)'],['wasp','🐝','s','hue-rotate(-20deg) saturate(1.6) brightness(.8)'],['toucan','🦜','s','hue-rotate(160deg) brightness(.6)'],
   // walking on the path
   ['dog','🐕','g'],['cat','🐈','g'],['lion','🦁','g'],['tiger','🐅','g'],['monkey','🐒','g'],
   ['zebra','🦓','g'],['horse','🐎','g'],['cow','🐄','g'],['pig','🐖','g'],['sheep','🐑','g'],
@@ -632,11 +632,11 @@ const ANIMALS = [
   ['llama','🦙','g'],['sloth','🦥','g'],['skunk','🦨','g'],['badger','🦡','g'],['beaver','🦫','g'],
   ['bison','🦬','g'],['ox','🐂','g'],['ram','🐏','g'],['donkey','🫏','g'],['moose','🫎','g'],
   ['poodle','🐩','g'],['rat','🐀','g'],['ant','🐜','g'],['spider','🕷️','g'],['beetle','🪲','g'],
-  ['worm','🪱','g'],['chick','🐤','g'],['boar','🐗','g'],['dodo','🦤','g'],['puppy','🐶','g'],
+  ['worm','🪱','g'],['chick','🐤','g'],['cub','🐯','g'],['lemur','🐒','g','grayscale(.8) brightness(1.2)'],['puppy','🐶','g'],
   ['kitten','🐱','g'],['turkey','🦃','g'],['hen','🐔','g'],['pony','🐴','g'],['ape','🦍','g'],
-  ['jaguar','🐆','g'],['bunny','🐰','g'],['piglet','🐷','g'],['elk','🦌','g','sepia(.8) brightness(.8)'],['husky','🐕','g','grayscale(.8)'],
-  ['slug','🐌','g','hue-rotate(60deg) saturate(.6)'],['locust','🦗','g'],['bug','🐞','g'],['gecko','🦎','g','hue-rotate(60deg)'],['iguana','🦎','g','hue-rotate(-40deg) saturate(1.5)'],
-  ['toad','🐸','g','sepia(.8)'],['cobra','🐍','g','sepia(.9)'],['python','🐍','g','hue-rotate(40deg)'],['dino','🦕','g'],
+  ['jaguar','🐆','g'],['bunny','🐰','g'],['piglet','🐷','g'],['calf','🐮','g'],['husky','🐕','g','grayscale(.8)'],
+  ['slug','🐌','g','hue-rotate(60deg) saturate(.6)'],['lamb','🐑','g','brightness(1.15)'],['bug','🐞','g'],['gecko','🦎','g','hue-rotate(60deg)'],['iguana','🦎','g','hue-rotate(-40deg) saturate(1.5)'],
+  ['toad','🐸','g','sepia(.8)'],['cobra','🐍','g','sepia(.9)'],['baboon','🐒','g','sepia(.6) hue-rotate(-20deg)'],['dino','🦕','g'],
   // swimming in the river
   ['whale','🐋','w'],['shark','🦈','w'],['fish','🐟','w'],['crab','🦀','w'],['turtle','🐢','w'],
   ['duck','🦆','w'],['hippo','🦛','w'],['swan','🦢','w'],['seal','🦭','w'],['otter','🦦','w'],
@@ -644,54 +644,30 @@ const ANIMALS = [
   ['walrus','🦭','w','sepia(1)'],['clam','🦪','w','hue-rotate(40deg)'],['eel','🐍','w','hue-rotate(160deg)'],['salmon','🐟','w','hue-rotate(330deg)'],['jelly','🪼','w'],
   ['puffer','🐡','w']
 ];
-// 150 sea creatures and plants: u = near the surface, m = middle, f = sea floor.
+// 87 sea creatures and plants, each 7 letters or fewer: u = near the surface, m = middle, f = sea floor.
 // Optional 4th field is a colour filter so similar creatures look different.
 const SEA = [
-  ['dolphin','🐬','u'],['porpoise','🐬','u','hue-rotate(40deg)'],['flying fish','🐟','u','hue-rotate(180deg)'],['sailfish','🐟','u','hue-rotate(200deg)'],
-  ['marlin','🐟','u','hue-rotate(220deg)'],['swordfish','🐟','u','hue-rotate(160deg)'],['tuna','🐟','u'],['mackerel','🐟','u','hue-rotate(90deg)'],
-  ['sardine','🐟','u','grayscale(.7)'],['anchovy','🐟','u','hue-rotate(120deg)'],['herring','🐟','u','hue-rotate(30deg)'],['jellyfish','🪼','u'],
-  ['moon jelly','🪼','u','hue-rotate(60deg)'],['box jelly','🪼','u','hue-rotate(200deg)'],['sea nettle','🪼','u','hue-rotate(320deg)'],['sea turtle','🐢','u'],
-  ['penguin','🐧','u'],['plankton','🦠','u'],['krill','🦐','u','hue-rotate(300deg)'],['seal','🦭','u'],['sea lion','🦭','u','sepia(.6)'],
-  ['sea otter','🦦','u'],['salmon','🐟','u','hue-rotate(330deg)'],['barracuda','🐟','u','grayscale(.5)'],['kingfish','🐟','u','hue-rotate(250deg)'],
-  ['mullet','🐟','u','hue-rotate(70deg)'],['bonito','🐟','u','hue-rotate(140deg)'],['mahi mahi','🐟','u','hue-rotate(100deg) saturate(2)'],
-  ['whale','🐋','m'],['blue whale','🐋','m','saturate(1.8)'],['humpback','🐋','m','brightness(.75)'],['orca','🐋','m','grayscale(1) contrast(1.8)'],
-  ['beluga','🐳','m','grayscale(1) brightness(1.5)'],['narwhal','🐋','m','grayscale(.6)'],['sperm whale','🐋','m','grayscale(.8) brightness(.8)'],
-  ['manatee','🦭','m','sepia(.5)'],['walrus','🦭','m','sepia(1)'],['dugong','🦭','m','sepia(.8) brightness(1.2)'],
-  ['shark','🦈','m'],['hammerhead','🦈','m','hue-rotate(60deg)'],['great white','🦈','m','grayscale(.6) brightness(1.2)'],
-  ['tiger shark','🦈','m','sepia(.6)'],['whale shark','🦈','m','hue-rotate(200deg)'],['octopus','🐙','m'],['squid','🦑','m'],
-  ['giant squid','🦑','m','hue-rotate(320deg) saturate(1.5)'],['cuttlefish','🦑','m','hue-rotate(80deg)'],['nautilus','🐚','m'],
-  ['clownfish','🐠','m'],['angelfish','🐠','m','hue-rotate(90deg)'],['blue tang','🐠','m','hue-rotate(200deg)'],['parrotfish','🐠','m','hue-rotate(140deg)'],
-  ['lionfish','🐠','m','hue-rotate(330deg)'],['triggerfish','🐠','m','hue-rotate(60deg)'],['boxfish','🐠','m','hue-rotate(270deg)'],
-  ['butterflyfish','🐠','m','hue-rotate(40deg)'],['pufferfish','🐡','m'],['porcupinefish','🐡','m','hue-rotate(60deg)'],['sunfish','🐡','m','hue-rotate(200deg)'],
-  ['grouper','🐟','m','sepia(.7)'],['red snapper','🐟','m','hue-rotate(340deg) saturate(2)'],['cod','🐟','m','hue-rotate(100deg)'],
-  ['haddock','🐟','m','grayscale(.8)'],['pollock','🐟','m','hue-rotate(130deg)'],['sea bass','🐟','m','hue-rotate(160deg)'],
-  ['eel','🐍','m','hue-rotate(160deg)'],['moray','🐍','m','hue-rotate(60deg)'],['sea snake','🐍','m','hue-rotate(180deg)'],
-  ['sea dragon','🐉','m','hue-rotate(40deg)'],['tarpon','🐟','m','grayscale(.4) brightness(1.2)'],
-  ['crab','🦀','f'],['hermit crab','🦀','f','hue-rotate(40deg)'],['king crab','🦀','f','hue-rotate(300deg)'],['lobster','🦞','f'],
-  ['shrimp','🦐','f'],['prawn','🦐','f','hue-rotate(30deg)'],['starfish','⭐','f','hue-rotate(-25deg) saturate(2)'],['cockle','🐚','f','hue-rotate(80deg)'],
-  ['oyster','🦪','f'],['clam','🦪','f','hue-rotate(40deg)'],['mussel','🦪','f','grayscale(.5) brightness(.6)'],['scallop','🐚','f','hue-rotate(30deg)'],
-  ['conch','🐚','f','hue-rotate(-20deg)'],['sea snail','🐌','f'],['sea slug','🐌','f','hue-rotate(200deg)'],['coral','🪸','f'],
-  ['seaweed','🌿','f'],['kelp','🌿','f','hue-rotate(-30deg) brightness(.8)'],['seagrass','🌾','f','hue-rotate(60deg)'],['algae','🌱','f'],
-  ['sponge','🧽','f'],['anemone','🪸','f','hue-rotate(120deg)'],['flounder','🐟','f','sepia(.8)'],['halibut','🐟','f','hue-rotate(60deg)'],
-  ['sole','🐟','f','hue-rotate(80deg)'],['goby','🐟','f','hue-rotate(250deg)'],['blenny','🐟','f','hue-rotate(270deg)'],
-  ['anglerfish','🐡','f','brightness(.55)'],['sea cucumber','🥒','f'],['crocodile','🐊','f'],
-  // 50 sea plants, seaweeds and algae
-  ['giant kelp','🌿','f','hue-rotate(-40deg) brightness(.8)'],['bull kelp','🌿','f','hue-rotate(-60deg)'],['sea lettuce','🥬','f'],
-  ['sea grapes','🍇','f','hue-rotate(-170deg)'],['eelgrass','🌾','f','hue-rotate(50deg)'],['turtle grass','🌾','f','hue-rotate(70deg)'],
-  ['manatee grass','🌾','f','hue-rotate(90deg)'],['shoal grass','🌾','f','hue-rotate(40deg) brightness(.9)'],['widgeon grass','🌾','f','hue-rotate(60deg) saturate(1.5)'],
-  ['sargassum','🍂','u'],['bladderwrack','🍃','f','sepia(.6)'],['rockweed','🍃','f','sepia(.8)'],['knotted wrack','🍃','f','sepia(.5) brightness(.8)'],
-  ['dulse','🌱','f','hue-rotate(250deg)'],['nori','🌿','f','brightness(.45)'],['wakame','🌿','f','hue-rotate(20deg)'],['kombu','🌿','f','sepia(.7) brightness(.7)'],
-  ['hijiki','🌱','f','brightness(.4)'],['arame','🌿','f','sepia(.9)'],['irish moss','🌱','f','hue-rotate(230deg)'],['sea palm','🌴','f'],
-  ['sugar kelp','🌿','f','sepia(.4)'],['oarweed','🌿','f','sepia(.5) hue-rotate(-20deg)'],['sea moss','🌱','f','hue-rotate(300deg)'],
-  ['red algae','🌱','f','hue-rotate(240deg) saturate(2)'],['green algae','🌱','f','saturate(1.8)'],['brown algae','🌱','f','sepia(1)'],
-  ['coralline','🪸','f','hue-rotate(300deg)'],['halimeda','🍀','f'],['caulerpa','🌿','f','saturate(2)'],['sea spaghetti','🍝','f','hue-rotate(60deg)'],
-  ['samphire','🌱','f','hue-rotate(30deg)'],['mangrove','🌳','f'],['feather boa','🌿','f','hue-rotate(-20deg) saturate(1.4)'],
-  ['phytoplankton','🦠','u','hue-rotate(-80deg)'],['diatom','🦠','u','hue-rotate(150deg)'],['velvet horn','🌿','f','brightness(.6) saturate(1.5)'],
-  ['sea lace','🌿','f','hue-rotate(-10deg) brightness(1.2)'],['pepper dulse','🌱','f','hue-rotate(200deg)'],['gutweed','🌾','f','saturate(2) brightness(1.2)'],
-  ['laver','🍃','f','hue-rotate(260deg)'],['channel wrack','🍃','f','sepia(.3)'],['spiral wrack','🍃','f','sepia(.7) hue-rotate(10deg)'],
-  ['egg wrack','🍃','f','sepia(.9) brightness(.9)'],['thongweed','🌿','f','sepia(.6) brightness(.9)'],['wireweed','🌾','f','sepia(.8)'],
-  ['sea oak','🍂','f','hue-rotate(-20deg)'],['bubble algae','🫧','f','hue-rotate(-90deg) saturate(2)'],['turtle weed','🌱','f','brightness(1.2)'],
-  ['cordgrass','🌾','f']
+  // near the surface
+  ['dolphin','🐬','u'],['seal','🦭','u'],['sea lion','🦭','u','sepia(.6)'],['otter','🦦','u'],['penguin','🐧','u'],
+  ['pelican','🐦','u','hue-rotate(40deg) brightness(1.3)'],['seagull','🐦','u','grayscale(1) brightness(1.4)'],['gull','🕊️','u','grayscale(.5)'],['puffin','🐧','u','hue-rotate(160deg) saturate(1.5)'],['tern','🕊️','u','brightness(1.1)'],
+  ['seabird','🐦','u'],['osprey','🦅','u'],['duck','🦆','u'],['swan','🦢','u'],['turtle','🐢','u'],
+  ['jelly','🪼','u'],['tuna','🐟','u'],['sardine','🐟','u','grayscale(.7)'],['salmon','🐟','u','hue-rotate(330deg)'],['marlin','🐟','u','hue-rotate(220deg)'],
+  ['trout','🐟','u','hue-rotate(20deg) saturate(1.5)'],['mullet','🐟','u','hue-rotate(70deg)'],['bonito','🐟','u','hue-rotate(140deg)'],['krill','🦐','u','hue-rotate(300deg)'],['croc','🐊','u'],
+  ['iguana','🦎','u','grayscale(.6)'],['mermaid','🧜‍♀️','u'],
+  // the middle of the sea
+  ['whale','🐋','m'],['shark','🦈','m'],['orca','🐋','m','grayscale(1) contrast(1.8)'],['beluga','🐳','m','grayscale(1) brightness(1.5)'],['narwhal','🐋','m','grayscale(.6)'],
+  ['minke','🐋','m','brightness(.7)'],['manatee','🦭','m','sepia(.5)'],['walrus','🦭','m','sepia(1)'],['octopus','🐙','m'],['squid','🦑','m'],
+  ['kraken','🐙','m','hue-rotate(200deg) saturate(1.5)'],['fish','🐟','m'],['tang','🐠','m','hue-rotate(200deg)'],['puffer','🐡','m'],['sunfish','🐡','m','hue-rotate(200deg)'],
+  ['eel','🐍','m','hue-rotate(160deg)'],['moray','🐍','m','hue-rotate(60deg)'],['ray','🪁','m','hue-rotate(180deg) saturate(.6)'],['manta','🪁','m','grayscale(1) brightness(.5)'],['dogfish','🦈','m','sepia(.6) brightness(.9)'],
+  ['cod','🐟','m','hue-rotate(100deg)'],['grouper','🐟','m','sepia(.7)'],['snapper','🐟','m','hue-rotate(340deg) saturate(2)'],['bass','🐟','m','hue-rotate(160deg)'],['tarpon','🐟','m','grayscale(.4) brightness(1.2)'],
+  ['herring','🐟','m','hue-rotate(30deg)'],['anchovy','🐟','m','hue-rotate(120deg)'],['mahi','🐟','m','hue-rotate(100deg) saturate(2)'],['haddock','🐟','m','grayscale(.8)'],['dory','🐟','m','sepia(.4) brightness(1.1)'],
+  // on the sea floor
+  ['crab','🦀','f'],['lobster','🦞','f'],['shrimp','🦐','f'],['prawn','🦐','f','hue-rotate(30deg)'],['clam','🦪','f'],
+  ['oyster','🦪','f','grayscale(.4)'],['mussel','🦪','f','grayscale(.5) brightness(.6)'],['scallop','🐚','f','hue-rotate(30deg)'],['conch','🐚','f'],['cockle','🐚','f','hue-rotate(80deg)'],
+  ['snail','🐌','f'],['sea slug','🐌','f','hue-rotate(200deg)'],['sea star','⭐','f','hue-rotate(-25deg) saturate(2)'],['coral','🪸','f'],['sea fan','🪸','f','hue-rotate(250deg)'],
+  ['anemone','🪸','f','hue-rotate(120deg)'],['sponge','🧽','f'],['kelp','🌿','f','hue-rotate(-30deg) brightness(.8)'],['seaweed','🌿','f'],['algae','🌱','f'],
+  ['nori','🌿','f','brightness(.45)'],['wakame','🌿','f','hue-rotate(20deg)'],['skate','🪁','f','sepia(.8)'],['halibut','🐟','f','hue-rotate(60deg)'],['sole','🐟','f','hue-rotate(80deg)'],
+  ['catfish','🐟','f','brightness(.6)'],['angler','🐡','f','brightness(.55)'],['goby','🐟','f','hue-rotate(250deg)'],['worm','🪱','f'],['limpet','🐚','f','grayscale(.5)']
 ];
 // 100 Arctic words, real and from the stories: s = sky, g = snow, w = ice and water
 const ARCTIC = [
@@ -775,7 +751,7 @@ const SPEED_NAMES = {superslow: 'Super slow', slow: 'Slow', medium: 'Medium', fa
 const PASS_RATE = .8, PASS_MIN = 8; // catch at least 8 of every 10 that appear, and at least 8 in all
 const ROWS = ['qwertyuiop','asdfghjkl','zxcvbnm'];
 const GAME_SECONDS = 120;
-const DESC = {finger: 'For beginners: type one letter at a time with the right finger. The colors show which finger presses which key. Finish a level to unlock the next one.', balloon: 'Type the letter or word on a balloon before it floats away.', jungle: "Type each animal's name before it leaves the jungle. No animal shows up twice in a game.", sea: 'Type the name of each sea creature or plant before it drifts away. No word shows up twice in a game. Some names have two words, so use the space bar!', arctic: 'Type each Arctic word before it slides away. Watch for Santa, polar bears and the northern lights!', world: 'A country name pops up in the right spot on the map. Type it before its timer runs out. Countries you find turn green!', usa: 'A state or city name pops up in the right spot on the US map. Type it before its timer runs out. Pick states or cities.'};
+const DESC = {finger: 'For beginners: type one letter at a time with the right finger. The colors show which finger presses which key. Finish a level to unlock the next one.', balloon: 'Type the letter or word on a balloon before it floats away.', jungle: "Type each animal's name before it leaves the jungle. No animal repeats until you have seen them all.", sea: 'Type the name of each sea creature or plant before it drifts away. No word repeats until you have seen them all. Some names have two words, so use the space bar!', arctic: 'Type each Arctic word before it slides away. Watch for Santa, polar bears and the northern lights!', world: 'A country name pops up in the right spot on the map. Type it before its timer runs out. Countries you find turn green!', usa: 'A state or city name pops up in the right spot on the US map. Type it before its timer runs out. Pick states or cities.'};
 
 let game = 'balloon', mode = 'home', speedKey = 'superslow', usMode = 'states';
 let S = null, raf = 0, last = 0, audio = null, nextId = 0;
@@ -1728,7 +1704,10 @@ function spawnAnimal(){
   for (const k of free){ r -= lanes[k].w; if (r <= 0){ lane = k; break; } }
   // skip anything that starts with the same letter as one already on screen, so the first key is never ambiguous
   // Sea World and Jungle rule: a word never shows up twice in the same game
-  const pool = T.list.filter(a => a[2] === lane && !((game === 'sea' || game === 'jungle') && S.used.has(a[0])) && !S.items.some(x => x.text === a[0] || x.text[0] === a[0][0]));
+  const fresh = () => T.list.filter(a => a[2] === lane && !((game === 'sea' || game === 'jungle') && S.used.has(a[0])) && !S.items.some(x => x.text === a[0] || x.text[0] === a[0][0]));
+  let pool = fresh();
+  // every word in this lane has been shown: only then may they come around again
+  if (!pool.length && !T.list.some(a => a[2] === lane && !S.used.has(a[0]))){ T.list.forEach(a => { if (a[2] === lane) S.used.delete(a[0]); }); pool = fresh(); }
   if (!pool.length) return;
   const [name, emoji, , filter] = pool[Math.random() * pool.length | 0];
   S.used.add(name);
