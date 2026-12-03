@@ -94,7 +94,7 @@ h1{font-size:clamp(26px,5vw,40px);line-height:1.05;margin:0;font-weight:700;text
 .pin.city::after{border-top-color:#17324d}
 .world-scene .grid{stroke:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.12));stroke-width:1;fill:none}
 .map-note{position:absolute;left:12px;bottom:8px;font-size:13px;color:var(--muted);background:var(--card);border-radius:8px;padding:2px 8px}
-.pin{position:absolute;left:0;top:0;z-index:3;transform:translate(-50%,-100%);display:grid;justify-items:center;pointer-events:none}
+.pin{position:absolute;left:0;top:0;z-index:4;transform:translate(-50%,-100%);display:grid;justify-items:center;pointer-events:none}
 .pin .tag{font-size:20px}
 .pin .bar{width:100%;height:5px;border-radius:3px;background:rgba(0,0,0,.15);margin-top:3px;overflow:hidden}
 .pin .bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
@@ -338,6 +338,35 @@ header.top{margin-bottom:12px}
 .eb-card button{background:#2e9e4f;box-shadow:0 3px 0 #1f7a3a}
 @media(prefers-reduced-motion:reduce){.elephant,.elephant .trunk-down,.elephant.trumpet,.elephant.stomp,.stage.quake{animation:none}}
 
+/* world map boss: around the world */
+.wboss{position:absolute;inset:0;pointer-events:none;z-index:4}
+.wcloud{position:absolute;top:8px;right:14px;width:150px;height:auto;overflow:visible;--cc:#eef3f8;animation:cfloat 3s ease-in-out infinite alternate}
+@keyframes cfloat{to{transform:translate(-14px,6px)}}
+.wcloud .cb{fill:var(--cc);stroke:#b9c6d4;stroke-width:3}
+.wcloud .cbrow{stroke:#2a1d4a;stroke-width:4;stroke-linecap:round;opacity:0}
+.wcloud .cm{fill:none;stroke:#2a1d4a;stroke-width:4;stroke-linecap:round}
+.wcloud .frown,.wcloud .bolt{opacity:0}
+.wcloud .bolt{fill:none;stroke:#ffd34d;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.wcloud.angry{--cc:#7d8a99;animation:cshake .18s linear infinite}
+.wcloud.angry .cbrow,.wcloud.angry .frown,.wcloud.angry .bolt{opacity:1}.wcloud.angry .smirk{opacity:0}
+.wcloud.sad{--cc:#cfd9e4}.wcloud.sad .smirk{opacity:0}.wcloud.sad .frown{opacity:1}
+@keyframes cshake{25%{transform:translate(-3px,2px)}75%{transform:translate(3px,-2px)}}
+.w-say{position:absolute;top:20px;right:176px;background:#fff;color:#2a1d4a;font-weight:700;border-radius:16px;padding:6px 14px;white-space:nowrap;box-shadow:0 4px 0 rgba(0,0,0,.15);font-size:17px}
+.w-say:empty{display:none}
+.w-say.shout{color:#d92b2b;font-size:26px}
+.wboss .flash{position:absolute;inset:0;background:#fff;opacity:0}
+.wboss .flash.on{animation:lflash .7s ease-out}
+@keyframes lflash{0%,30%{opacity:.85}15%,45%{opacity:.1}to{opacity:0}}
+.plane{position:absolute;left:0;top:0;z-index:2;font-size:34px;line-height:1;margin:-17px 0 0 -17px;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.world-scene .route{fill:none;stroke:#ff6b57;stroke-width:2.2;stroke-dasharray:6 5;stroke-linecap:round}
+.world-scene .trail{fill:none;stroke:#2e9e4f;stroke-width:1.6;opacity:.7}
+.world-scene .trail.lost{stroke:#e5484d}
+.stamp{position:absolute;z-index:4;font-weight:700;font-size:20px;color:#fff;background:#2e9e4f;border-radius:10px;padding:2px 8px;transform:translate(-50%,-50%) rotate(-8deg);animation:stamp .9s ease-out forwards;pointer-events:none}
+@keyframes stamp{from{transform:translate(-50%,-50%) rotate(-8deg) scale(1.8);opacity:0}25%{transform:translate(-50%,-50%) rotate(-8deg) scale(1);opacity:1}80%{opacity:1}to{opacity:0}}
+.wb-card{background:linear-gradient(135deg,#e3ecff,#fff3d1)}
+.wb-card button{background:#7a5cff;box-shadow:0 3px 0 #5a3fd6}
+@media(prefers-reduced-motion:reduce){.wcloud,.wcloud.angry,.wboss .flash.on{animation:none}}
+
 /* usa map boss: state memory */
 .usb-bar{width:max-content;max-width:100%;margin:0 auto 10px;display:flex;align-items:center;gap:14px;background:var(--card);border-radius:16px;padding:6px 16px;font-weight:700;box-shadow:0 4px 0 var(--keyedge);white-space:nowrap}
 .usb-bar .lives{color:#ff3b5c;font-size:22px;letter-spacing:2px;line-height:1}
@@ -546,6 +575,11 @@ button[aria-pressed=true]{background:#ffd34d;color:#3a2a00}
         <div class="bc-text"><b>Boss: Elephant, Charge!</b><small id="eBossInfo"></small></div>
         <button type="button" id="eBossBtn">Play!</button>
       </div>
+      <div class="boss-card wb-card" id="wBossBox" hidden>
+        <span class="bc-ico">✈️</span>
+        <div class="bc-text"><b>Boss: Around the World</b><small id="wBossInfo"></small></div>
+        <button type="button" id="wBossBtn">Play!</button>
+      </div>
       <div class="boss-card usb-card" id="usBossBox" hidden>
         <span class="bc-ico">🧠</span>
         <div class="bc-text"><b>Boss: State Memory</b><small id="usBossInfo"></small></div>
@@ -573,6 +607,9 @@ button[aria-pressed=true]{background:#ffd34d;color:#3a2a00}
         <span class="stat" id="timer" aria-label="Time left">Time <b id="time">2:00</b></span>
         <button id="pauseBtn" type="button" hidden>Pause</button>
       </div>
+    </div>
+    <div class="usb-bar" id="wbBar" hidden>
+      <span>✈️ Around the World</span><span id="wbLeg">Leg 1 / 3</span><span id="wbLeft">50 to go</span><span class="lives" id="wbLives">♥♥♥</span>
     </div>
     <div class="usb-bar" id="usbBar" hidden>
       <span>🗽 State Memory</span><span id="usbCount">1 / 50</span><span id="usbSpeed">Super slow</span><span class="lives" id="usbLives">♥♥♥</span>
@@ -716,6 +753,18 @@ button[aria-pressed=true]{background:#ffd34d;color:#3a2a00}
           <ellipse cx="90" cy="130" rx="8" ry="7" fill="#5a2333" class="eyell"/>
         </svg>
     </div>
+    <div class="wboss" id="wboss" hidden>
+      <svg class="wcloud" id="wcloud" viewBox="0 0 200 130" aria-hidden="true">
+        <path d="M40 110 a30 30 0 0 1 0 -60 a40 40 0 0 1 70 -24 a34 34 0 0 1 58 22 a30 30 0 0 1 -4 62z" class="cb"/>
+        <circle cx="78" cy="70" r="9" fill="#fff"/><circle cx="122" cy="70" r="9" fill="#fff"/>
+        <circle cx="80" cy="72" r="4.5" fill="#2a1d4a"/><circle cx="120" cy="72" r="4.5" fill="#2a1d4a"/>
+        <path d="M66 54 l22 8 M134 54 l-22 8" class="cbrow"/>
+        <path d="M86 92 q14 8 28 0" class="cm smirk"/><path d="M86 98 q14 -10 28 0" class="cm frown"/>
+        <path d="M70 112 l-10 18 l10 -2 l-6 16 M130 112 l-8 16 l9 -2 l-5 14" class="bolt"/>
+      </svg>
+      <div class="w-say" id="wSay"></div>
+      <div class="flash" id="wFlash"></div>
+    </div>
     <div class="boss" id="boss" hidden>
       <div class="boss-bar"><span class="bb-name">👾 Balloon Boss</span><div class="hp"><i id="bossHp"></i></div><span id="bossLeft">60 left</span><span class="lives" id="bossLives" aria-label="Misses left">♥♥♥</span></div>
       <div class="boss-say" id="bossSay"></div>
@@ -843,13 +892,13 @@ const ARCTIC = [
   ['snow crab','🦀','w','grayscale(.3)'],['fish','🐟','w','hue-rotate(330deg)'],['ship','🚢','w'],['fishing','🎣','w'],['ice','🧊','w'],
   ['puffin','🐧','w','hue-rotate(160deg) saturate(1.5)'],['seal pup','🦭','w','grayscale(1) brightness(1.7)'],['whale','🐋','w'],['otter','🦦','w'],['canoe','🛶','w','hue-rotate(160deg)']
 ];
-// the 80 largest countries by GDP (IMF 2025; Hong Kong and Puerto Rico left out as territories): [name to type, map code, latitude, longitude]
+// the largest countries by GDP (IMF 2025 top 80, without Taiwan, Hong Kong and Puerto Rico): [name to type, map code, latitude, longitude]
 const COUNTRIES = [
   ['united states','US',39,-98],['china','CN',35,104],['germany','DE',51,10],['japan','JP',36,138],['united kingdom','GB',54,-2],
   ['india','IN',22,79],['france','FR',46,2],['russia','RU',60,95],['italy','IT',42.8,12.5],['canada','CA',57,-100],
   ['brazil','BR',-10,-52],['spain','ES',40,-3.7],['south korea','KR',36.5,127.8],['australia','AU',-25,134],['mexico','MX',23,-102],
   ['turkey','TR',39,35],['indonesia','ID',-2,118],['netherlands','NL',52.2,5.3],['saudi arabia','SA',24,45],['switzerland','CH',46.8,8.2],
-  ['poland','PL',52,19],['taiwan','TW',23.7,121],['belgium','BE',50.6,4.6],['argentina','AR',-35,-65],['ireland','IE',53.2,-8],
+  ['poland','PL',52,19],['belgium','BE',50.6,4.6],['argentina','AR',-35,-65],['ireland','IE',53.2,-8],
   ['sweden','SE',62,15],['israel','IL',31.4,35],['united arab emirates','AE',24,54],['singapore','SG',1.35,103.8],['austria','AT',47.6,14.5],
   ['thailand','TH',15,101],['norway','NO',61,9],['vietnam','VN',16,107.8],['philippines','PH',12.5,122],['malaysia','MY',4,102],
   ['denmark','DK',56,10],['bangladesh','BD',23.7,90.3],['colombia','CO',4,-73],['romania','RO',45.9,25],['south africa','ZA',-29,25],
@@ -978,7 +1027,7 @@ $('removeBtn').addEventListener('click', () => {
   const rb = $('removeBtn');
   if (!removeArmed){ removeArmed = true; rb.classList.add('sure'); rb.textContent = `Tap again to remove ${player} and their scores`; return; }
   ['home','all','words','long','jungle','sea','arctic','world','usa-states','usa-cities','usa-both'].forEach(m => { try { localStorage.removeItem('bpt-best-' + player + '-' + m); } catch(e){} });
-  try { localStorage.removeItem(fKey()); localStorage.removeItem('bpt-boss-' + player); localStorage.removeItem('bpt-fboss-' + player); localStorage.removeItem('bpt-usboss-' + player); localStorage.removeItem('bpt-eboss-' + player); localStorage.removeItem('bpt-oboss-' + player); localStorage.removeItem('bpt-pboss-' + player); } catch(e){}
+  try { localStorage.removeItem(fKey()); localStorage.removeItem('bpt-boss-' + player); localStorage.removeItem('bpt-fboss-' + player); localStorage.removeItem('bpt-usboss-' + player); localStorage.removeItem('bpt-eboss-' + player); localStorage.removeItem('bpt-oboss-' + player); localStorage.removeItem('bpt-pboss-' + player); localStorage.removeItem('bpt-wboss-' + player); } catch(e){}
   ['home','all','words','long','jungle','sea','arctic','world','usa-states','usa-cities','usa-both'].forEach(m => { try { localStorage.removeItem('bpt-lv-' + player + '-' + m); } catch(e){} });
   players = players.filter(n => n !== player); player = players[0] || null; renderPlayers();
 });
@@ -1213,7 +1262,7 @@ function progressText(g){
   if (g === 'finger'){ const done = Object.values(fStars()).filter(n => n >= 1).length; return `⭐ ${done}/${FLEVELS.length}` + (load('bpt-fboss-' + player, false) ? ' 👑' : ''); }
   const kinds = KINDS[g] || [g];
   const done = kinds.reduce((t, k) => t + (+load('bpt-lv-' + player + '-' + k, -1) + 1), 0);
-  return `⭐ ${done}/${kinds.length * SPEED_ORDER.length}` + ((g === 'balloon' && load('bpt-boss-' + player, false)) || (g === 'usa' && load('bpt-usboss-' + player, false)) || (g === 'jungle' && load('bpt-eboss-' + player, false)) || (g === 'sea' && load('bpt-oboss-' + player, false)) || (g === 'arctic' && load('bpt-pboss-' + player, false)) ? ' 👑' : '');
+  return `⭐ ${done}/${kinds.length * SPEED_ORDER.length}` + ((g === 'balloon' && load('bpt-boss-' + player, false)) || (g === 'usa' && load('bpt-usboss-' + player, false)) || (g === 'jungle' && load('bpt-eboss-' + player, false)) || (g === 'sea' && load('bpt-oboss-' + player, false)) || (g === 'arctic' && load('bpt-pboss-' + player, false)) || (g === 'world' && load('bpt-wboss-' + player, false)) ? ' 👑' : '');
 }
 // two layouts: tall for phones, wide for bigger screens; numbers are spots on the drawing
 const LAYOUTS = {
@@ -1309,19 +1358,21 @@ function start(){
   clearThings();
   const boss = bossNext && game === 'balloon'; bossNext = false;
   const usb = usBossNext && game === 'usa'; usBossNext = false;
+  const wbs = wBossNext && game === 'world'; wBossNext = false;
   const ebs = eBossNext && game === 'jungle'; eBossNext = false;
   const obs = oBossNext && game === 'sea'; oBossNext = false;
   const pbs = pBossNext && game === 'arctic'; pBossNext = false;
-  S = {pboss: pbs ? buildPBoss() : null, oboss: obs ? buildOBoss() : null, eboss: ebs ? buildEBoss() : null, usboss: usb ? {order: shuffled(STATES), i: 0, wait: 1.5} : null, boss: boss ? buildBoss() : null, items: [], used: new Set(), score: 0, streak: 0, timeLeft: GAME_SECONDS, missed: 0, spawnIn: .3, pops: 0, running: true, paused: false, lock: null};
+  S = {wboss: wbs ? {route: null, li: 0, k: 0, wait: 1.5, stormed: false, started: false} : null, pboss: pbs ? buildPBoss() : null, oboss: obs ? buildOBoss() : null, eboss: ebs ? buildEBoss() : null, usboss: usb ? {order: shuffled(STATES), i: 0, wait: 1.5} : null, boss: boss ? buildBoss() : null, items: [], used: new Set(), score: 0, streak: 0, timeLeft: GAME_SECONDS, missed: 0, spawnIn: .3, pops: 0, running: true, paused: false, lock: null};
   go('play'); $('over').hidden = true;
   $('who').textContent = player; $('who').hidden = false;
   $('pauseBtn').textContent = 'Pause'; $('pauseBtn').hidden = false; $('quitBtn').hidden = false;
   document.body.classList.add('playing');
+  $('wbBar').hidden = $('wboss').hidden = !S.wboss; if (S.wboss){ wCloud('calm'); wSay('Ready for take-off?'); $('wbLeg').textContent = 'Leg 1 / 3'; $('wbLeft').textContent = `${WB_TOTAL} to go`; $('wbLives').textContent = '♥♥♥'; }
   $('usbBar').hidden = !S.usboss; if (S.usboss) usBossBar();
   $('pboss').hidden = !S.pboss; if (S.pboss){ pbResetScene(); pSay(''); setTimeout(() => speak('Ho ho ho!'), 300); pbBar(); }
   $('oboss').hidden = !S.oboss; if (S.oboss){ octoMood('calm'); oSay('Bloop bloop! Ready?'); obBar(); }
   $('eboss').hidden = !S.eboss; if (S.eboss){ eSay('Here they come!'); eBar(); $('elephant').classList.remove('trumpet', 'stomp'); stage.classList.remove('quake'); }
-  $('timer').hidden = game === 'finger' || !!S.boss || !!S.usboss || !!S.eboss || !!S.oboss || !!S.pboss; $('pauseBtn').hidden = game === 'finger';
+  $('timer').hidden = game === 'finger' || !!S.boss || !!S.usboss || !!S.eboss || !!S.oboss || !!S.pboss || !!S.wboss; $('pauseBtn').hidden = game === 'finger';
   $('boss').hidden = !S.boss; if (S.boss){ $('monster').style.left = $('bossSay').style.left = ''; bossMood('calm', 'Ready? Here I come!'); bossHp(); }
   updateStats(); focusTyper();
   cancelAnimationFrame(raf);
@@ -1561,7 +1612,7 @@ function fingerDone(){
   $('over').hidden = false; endPlay();
 }
 function clearThings(){
-  stage.querySelectorAll('.balloon,.animal,.pin,.burst,.note,.round-banner,.bigwave,.gift,.snowball').forEach(n => n.remove());
+  stage.querySelectorAll('.balloon,.animal,.pin,.burst,.note,.round-banner,.bigwave,.gift,.snowball,.plane,.stamp').forEach(n => n.remove());
   for (const k in MAPS){ Object.values(MAPS[k].paths).forEach(p => p.classList.remove('active', 'found', 'hint', 'missed')); if (MAPS[k].dots) MAPS[k].dots.innerHTML = ''; }
   kb.querySelectorAll('.hot').forEach(k => k.classList.remove('hot'));
 }
@@ -2137,8 +2188,146 @@ function pBossDone(won){
   $('nextBtn').hidden = true; $('over').hidden = false; endPlay();
 }
 
+/* ---------- world map boss: around the world ---------- */
+// a plane flies from country to country; type each destination before it lands.
+// Captain Storm ends every leg with a storm rush: three planes to three countries at once.
+let wBossNext = false;
+const WB_LIVES = 3;
+const WB_LEGS = [
+  {n: 14, speeds: ['superslow', 'slow'], storm: 3, stormSpeed: 'slow', say: 'Bon voyage! Hee hee!'},
+  {n: 13, speeds: ['slow', 'medium'], storm: 3, stormSpeed: 'medium', say: 'Faster flights now!'},
+  {n: 14, speeds: ['medium', 'fast'], storm: 3, stormSpeed: 'fast', say: 'You will never make it home!'}
+];
+const WB_TOTAL = WB_LEGS.reduce((t, l) => t + l.n + l.storm, 0); // 50
+function wBossUnlocked(){ return isDad() || +load('bpt-lv-' + player + '-world', -1) >= SPEED_ORDER.length - 1; }
+function renderWBossBox(){
+  const box = $('wBossBox'); box.hidden = game !== 'world'; if (box.hidden) return;
+  const done = +load('bpt-lv-' + player + '-world', -1) + 1, beaten = load('bpt-wboss-' + player, false);
+  $('wBossBtn').disabled = !wBossUnlocked();
+  $('wBossInfo').textContent = !wBossUnlocked() ? `Locked. Pass all 5 World Map levels to unlock (${done}/5 done).`
+    : (beaten ? 'Beaten 👑 Fly again any time! ' : '') + 'Fly around the world: type each country before the plane lands. Watch out for Captain Storm! You can miss 3.';
+}
+function wSay(text, shout){ const b = $('wSay'); b.textContent = text || ''; b.classList.toggle('shout', !!shout); }
+function wCloud(mood){ const c = $('wcloud'); c.classList.remove('angry', 'sad'); if (mood && mood !== 'calm') c.classList.add(mood); }
+// pick 51 countries (a start and 50 stops) and order them into a trip that hops to a nearby country each time
+function buildWRoute(){
+  const M = MAPS.world;
+  const all = shuffled(COUNTRIES.filter(c => M.paths[c[1]])).slice(0, WB_TOTAL + 1).map(c => ({name: c[0], code: c[1], a: anchorFor(M, c[1])}));
+  let cur = all.reduce((b, c) => c.a.x < b.a.x ? c : b, all[0]);
+  const route = [cur], left = all.filter(c => c !== cur);
+  while (left.length){
+    let bi = 0, bd = Infinity;
+    left.forEach((c, i) => { const d = Math.hypot(c.a.x - cur.a.x, c.a.y - cur.a.y); if (d < bd){ bd = d; bi = i; } });
+    cur = left.splice(bi, 1)[0]; route.push(cur);
+  }
+  return route;
+}
+function wFlight(from, to, speed){
+  const M = MAPS.world, W = S.wboss;
+  const pin = document.createElement('div'); pin.className = 'pin'; pin.innerHTML = '<div class="tag"></div><div class="bar"><i></i></div>';
+  const plane = document.createElement('div'); plane.className = 'plane'; plane.textContent = '✈️';
+  const path = document.createElementNS(NS, 'path');
+  const dx = to.a.x - from.a.x, dy = to.a.y - from.a.y, dist = Math.hypot(dx, dy) || 1;
+  const cx = (from.a.x + to.a.x) / 2 - dy * .25, cy = (from.a.y + to.a.y) / 2 - Math.abs(dx) * .18 - dist * .08;
+  path.setAttribute('d', `M${from.a.x} ${from.a.y} Q${cx} ${cy} ${to.a.x} ${to.a.y}`); path.setAttribute('class', 'route');
+  M.dots.appendChild(path);
+  const life = LIFE[speed] * (1 + Math.max(0, to.name.replace(/ /g, '').length - 6) * .06);
+  const c = {id: nextId++, text: to.name, key: to.name, typed: 0, code: to.code, ax: to.a.x, ay: to.a.y, ox: from.a.x, oy: from.a.y, cx, cy, age: 0, life, prog: 0, el: pin, plane, path, dest: to};
+  M.paths[to.code].classList.add('active');
+  stage.appendChild(pin); stage.appendChild(plane); S.items.push(c); renderText(c); placePin(c); wPlane(c);
+  noise(.6, 300, 1400, .1);
+  wBar();
+}
+function wPlane(c){
+  // move the plane along its curved path; it points where it is heading
+  const M = MAPS.world, m = M.svg.getScreenCTM(); if (!m) return;
+  const t = Math.min(1, c.prog), u = 1 - t, r = stage.getBoundingClientRect();
+  const x = u * u * c.ox + 2 * u * t * c.cx + t * t * c.ax, y = u * u * c.oy + 2 * u * t * c.cy + t * t * c.ay;
+  const tx = 2 * u * (c.cx - c.ox) + 2 * t * (c.ax - c.cx), ty = 2 * u * (c.cy - c.oy) + 2 * t * (c.ay - c.cy);
+  const pt = M.svg.createSVGPoint(); pt.x = x; pt.y = y; const p = pt.matrixTransform(m);
+  const ang = Math.atan2(ty * m.d, tx * m.a) * 180 / Math.PI + 45;
+  c.plane.style.transform = `translate(${p.x - r.left}px,${p.y - r.top}px) rotate(${ang}deg)`;
+}
+function wStamp(c, ok){
+  const r = stage.getBoundingClientRect(), pr = c.plane.getBoundingClientRect();
+  const st = document.createElement('div'); st.className = 'stamp'; st.textContent = ok ? '🛬 Landed!' : '💨 Missed!';
+  if (!ok) st.style.background = '#e5484d';
+  st.style.left = (pr.left - r.left + pr.width / 2) + 'px'; st.style.top = (pr.top - r.top - 10) + 'px';
+  stage.appendChild(st); setTimeout(() => st.remove(), 950);
+}
+function wDone(c, ok){
+  c.plane.remove(); c.path.setAttribute('class', 'trail' + (ok ? '' : ' lost'));
+  S.wboss.cur = c.dest; S.wboss.wait = Math.max(S.wboss.wait, .7);
+}
+function wBossTick(dt){
+  const M = MAPS.world, W = S.wboss;
+  if (!M.svg) return;
+  if (!W.route){ W.route = buildWRoute(); W.cur = W.route[0]; W.ri = 1; wBar(); }
+  for (const c of [...S.items]){
+    c.age += dt; c.prog = c.age / c.life;
+    placePin(c); wPlane(c);
+    if (c.prog >= 1) escape(c);
+  }
+  if (!S.running) return;
+  W.wait -= dt;
+  if (S.items.length || W.wait > 0) return;
+  const L = WB_LEGS[W.li];
+  if (!L) return wBossDone();
+  if (W.k === 0 && !W.started){ W.started = true; wCloud('calm'); wSay(L.say); W.wait = 1.6; return; }
+  if (W.k < L.n){
+    if (W.k === 1) wSay('');
+    const sp = L.speeds[Math.random() * L.speeds.length | 0];
+    wFlight(W.cur, W.route[W.ri++], sp); W.k++; return;
+  }
+  if (!W.stormed){
+    // Captain Storm's storm rush: three planes take off at once
+    W.stormed = true; wCloud('angry'); wSay('STORM RUSH!!!', true); speak('Storm rush!');
+    const f = $('wFlash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+    noise(1.6, 900, 50, .55, 'lowpass');
+    setTimeout(() => { if (!S || !S.wboss || !S.running) return;
+      const from = W.cur;
+      // storm planes head to countries that are far apart, so their names never cover each other
+      const picks = [];
+      for (const gap of [160, 110, 70, 0]){
+        for (let j = W.ri; j < W.route.length && picks.length < L.storm; j++){
+          const c = W.route[j];
+          if (!picks.includes(c) && picks.every(q => Math.hypot(q.a.x - c.a.x, q.a.y - c.a.y) > gap) && Math.hypot(from.a.x - c.a.x, from.a.y - c.a.y) > Math.min(gap, 60)) picks.push(c);
+        }
+        if (picks.length >= L.storm) break;
+      }
+      picks.forEach(c => { W.route.splice(W.route.indexOf(c), 1); W.route.splice(W.ri, 0, c); W.ri++; wFlight(from, c, L.stormSpeed); });
+      W.stormFrom = from; }, 900);
+    W.wait = 1.2; return;
+  }
+  // leg finished: on to the next one
+  W.li++; W.k = 0; W.stormed = false; W.started = false; wBar();
+  if (W.li >= WB_LEGS.length) return wBossDone();
+  wCloud('calm'); wSay('Grrr... next leg!'); W.wait = 1.4;
+}
+function wBar(){
+  const W = S.wboss, done = S.pops + S.missed;
+  $('wbLeg').textContent = `Leg ${Math.min(W.li + 1, 3)} / 3`;
+  $('wbLeft').textContent = `${WB_TOTAL - done} to go`;
+  const lv = Math.max(0, WB_LIVES - S.missed);
+  $('wbLives').textContent = '♥'.repeat(lv) + '♡'.repeat(WB_LIVES - lv);
+}
+function wBossDone(){
+  S.running = false; cancelAnimationFrame(raf);
+  const win = S.missed <= WB_LIVES;
+  for (const c of S.items){ c.el.remove(); c.plane.remove(); } S.items = [];
+  if (win) save('bpt-wboss-' + player, true);
+  const best = getBest(), isBest = S.score > best; if (isBest) setBest(S.score);
+  if (win){ wCloud('sad'); wSay('Hmph... you made it!'); } else { wCloud('angry'); wSay('HA HA! Grounded!', true); noise(1.2, 700, 60, .4, 'lowpass'); }
+  beep(win ? 780 : 300, .5);
+  $('overTitle').textContent = win ? `You flew around the world, ${player}! 👑` : 'Game over! Captain Storm grounded your plane.';
+  $('overText').textContent = win
+    ? `You reached ${S.pops} of ${WB_TOTAL} countries and scored ${S.score}.` + (isBest ? ' That is a new best!' : '')
+    : `${S.missed} planes missed their country. You can miss 3, but the 4th one ends the trip. You reached ${S.pops} countries.`;
+  $('nextBtn').hidden = true; $('over').hidden = false; endPlay();
+}
+
 function renderBossBox(){
-  renderSongBox(); renderUsBossBox(); renderEBossBox(); renderOBossBox(); renderPBossBox();
+  renderSongBox(); renderUsBossBox(); renderEBossBox(); renderOBossBox(); renderPBossBox(); renderWBossBox();
   const box = $('bossBox'); box.hidden = game !== 'balloon'; if (box.hidden) return;
   const done = KINDS.balloon.reduce((t, k) => t + (+load('bpt-lv-' + player + '-' + k, -1) + 1), 0), open = bossUnlocked(), beaten = load('bpt-boss-' + player, false);
   $('bossBtn').disabled = !open;
@@ -2233,10 +2422,11 @@ function renderText(b){
 function tick(now){
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   if (S.running && !S.paused){
-    if (!S.boss && !S.usboss && !S.eboss && !S.oboss && !S.pboss){ S.timeLeft -= dt; updateTime(); if (S.timeLeft <= 0){ gameOver(); return; } }
+    if (!S.boss && !S.usboss && !S.eboss && !S.oboss && !S.pboss && !S.wboss){ S.timeLeft -= dt; updateTime(); if (S.timeLeft <= 0){ gameOver(); return; } }
     const boost = 1 + Math.min(.35, S.pops * .008);
     S.spawnIn -= dt;
     if (S.usboss){ usBossTick(dt); if (!S.running) return; }
+    else if (S.wboss){ wBossTick(dt); if (!S.running) return; }
     else if (MAPS[game]){
       if (S.spawnIn <= 0 && S.items.length < 2){ spawnPlace(); S.spawnIn = 1.2 * SPAWN[speedKey]; }
       for (const c of [...S.items]){
@@ -2280,6 +2470,7 @@ function escape(b){
   remove(b); b.el.remove();
   S.missed++; S.streak = 0; beep(180, .3, 'sine'); updateStats();
   if (S.usboss) usBossMiss(b);
+  if (S.wboss){ MAPS.world.paths[b.code].classList.add('missed'); wStamp(b, false); wDone(b, false); wBar(); const h = $('wbLives'); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit'); if (S.missed > WB_LIVES) wBossDone(); }
   if (S.pboss){ pbBar(); const h = $('pbLives'); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit'); noise(.5, 600, 150, .3, 'lowpass'); if (S.missed > PB_LIVES) pBossDone(false); }
   if (S.oboss){ obBar(); const h = $('obLives'); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit'); octoFace('shout', 500); if (S.missed > OB_LIVES) oBossDone(); }
   if (S.eboss){ eBar(); const h = $('ebLives'); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit'); if (S.missed > EB_LIVES) eBossDone(); }
@@ -2308,6 +2499,7 @@ function pop(b){
   beep(520 + Math.min(S.streak, 12) * 40, .15); updateStats();
   if (S.boss) bossHp();
   if (S.usboss){ S.usboss.wait = .6; usBossBar(); }
+  if (S.wboss){ wStamp(b, true); wDone(b, true); wBar(); beep(1046, .15); }
   if (S.eboss) eBar();
   if (S.oboss){ obBar(); octoFace('ouch', 450); }
   if (S.pboss){ S.pboss.caught++; pbBar(); pbCrack(); }
@@ -2424,7 +2616,8 @@ typer.addEventListener('focus', () => setTimeout(fitStage, 300));
 typer.addEventListener('blur', () => setTimeout(fitStage, 100));
 
 $('startBtn').addEventListener('click', start);
-$('againBtn').addEventListener('click', () => { if (S && S.boss) bossNext = true; if (S && S.song) songNext = true; if (S && S.usboss) usBossNext = true; if (S && S.eboss) eBossNext = true; if (S && S.oboss) oBossNext = true; if (S && S.pboss) pBossNext = true; start(); });
+$('againBtn').addEventListener('click', () => { if (S && S.boss) bossNext = true; if (S && S.song) songNext = true; if (S && S.usboss) usBossNext = true; if (S && S.eboss) eBossNext = true; if (S && S.oboss) oBossNext = true; if (S && S.pboss) pBossNext = true; if (S && S.wboss) wBossNext = true; start(); });
+$('wBossBtn').addEventListener('click', () => { if (!wBossUnlocked()) return; wBossNext = true; start(); });
 $('pBossBtn').addEventListener('click', () => { if (!pBossUnlocked()) return; pBossNext = true; start(); });
 $('oBossBtn').addEventListener('click', () => { if (!oBossUnlocked()) return; oBossNext = true; start(); });
 $('eBossBtn').addEventListener('click', () => { if (!eBossUnlocked()) return; eBossNext = true; start(); });
